@@ -1,0 +1,9 @@
+{
+  "version": "0.2",
+  "prepared_date": "2026-12-18",
+  "architecture": "arm64",
+  "signing": "ad-hoc; not production/notarized",
+  "executable_sha256": "b7b44ae1b1cfc40b8cb7504e15f752eb7a25777f2908e2e72a0a99f2928c4f66",
+  "installed_binary_matched_at_handoff": true,
+  "validation": "User reported working after refreshed input-control permission and restart. No sandbox/App Store compatibility demonstrated. Existing optimized assert self-tests are inadequate; see HANDOFF.md."
+}
