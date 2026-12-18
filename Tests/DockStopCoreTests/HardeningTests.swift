@@ -36,6 +36,30 @@ final class HardeningTests: XCTestCase {
         XCTAssertEqual(instanceDisposition(current: dev, running: running, lease: .unavailable, alreadyOwner: false), .leaseUnavailable)
     }
 
+    func testInstanceLockUsesCommonAppGroupOrPerEditionApplicationSupport() {
+        let support = URL(fileURLWithPath: "/sandbox/Data/Library/Application Support", isDirectory: true)
+        let group = URL(fileURLWithPath: "/Group Containers/shared", isDirectory: true)
+        XCTAssertEqual(instanceLockURL(edition: .appStore, applicationSupport: support, groupContainer: nil)?.path,
+                       "/sandbox/Data/Library/Application Support/app.dockstop.mas/filter.lock")
+        XCTAssertEqual(instanceLockURL(edition: .development, applicationSupport: support, groupContainer: nil)?.path,
+                       "/sandbox/Data/Library/Application Support/app.dockstop.dev/filter.lock")
+        for edition in [DockStopEdition.appStore, .community, .development] {
+            XCTAssertEqual(instanceLockURL(edition: edition, applicationSupport: nil, groupContainer: group)?.path,
+                           "/Group Containers/shared/filter.lock")
+        }
+        XCTAssertNil(instanceLockURL(edition: .appStore, applicationSupport: nil, groupContainer: nil))
+    }
+
+    func testPerEditionOwnersResolveAConflictAfterPeerDiscovery() {
+        let store = RunningInstance(pid: 21, bundleID: DockStopEdition.appStore.rawValue, launchedAt: dev.launchedAt)
+        XCTAssertEqual(instanceDisposition(current: dev, running: [], lease: .owned, alreadyOwner: false), .proceed)
+        XCTAssertEqual(instanceDisposition(current: store, running: [], lease: .owned, alreadyOwner: false), .proceed)
+        XCTAssertEqual(instanceDisposition(current: store, running: [dev], lease: .owned, alreadyOwner: true),
+                       .conflict(dev.bundleID))
+        XCTAssertEqual(instanceDisposition(current: dev, running: [store], lease: .owned, alreadyOwner: true), .proceed)
+        XCTAssertEqual(instanceDisposition(current: store, running: [], lease: .owned, alreadyOwner: false), .proceed)
+    }
+
     func testDockOrientationAndPermissionWording() {
         XCTAssertEqual(DockOrientation(preference: nil), .bottom)
         XCTAssertEqual(DockOrientation(preference: "bottom"), .bottom)

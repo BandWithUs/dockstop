@@ -9,5 +9,5 @@ The product name is **DockStop** and the GitHub repository is [`BandWithUs/docks
 | Production bundle IDs | **Proposed:** `app.dockstop.community` (used by the unrun community workflow scaffold) and `app.dockstop.mas`. Neither is finalized; wait for the App Store Connect name reservation and plan the [controlled upgrade](STATUS.md#build-identities). |
 | Copyright holder and license | Confirm the holder and final license before publishing; the archive records the prototype's stated MIT terms. |
 | Apple Developer Team ID | Confirm which authorized team owns distribution identities and App Store Connect records. Keep credentials out of the repository and chat. |
-| Support and privacy URLs | `dockstop.app` in Vercel is a candidate host. Pages and URLs are not set up; confirm them before preparing the listing. |
-| Upfront App Store price | Choose an amount only if the sandbox route is feasible; no subscription or feature gating. |
+| Support and privacy URLs | [Support](https://dockstop.app/support/) and [privacy](https://dockstop.app/privacy/) pages are live and listed in the [App Store draft](appstore-listing.md). Reverify before submission. |
+| Upfront App Store price | **Decided: $4.99 USD** if sandbox-feasible; no subscription or feature gating. The Homebrew edition remains free. |

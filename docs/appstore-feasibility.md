@@ -4,6 +4,10 @@ Apple requires App Sandbox for Mac App Store apps. Apple DTS [notes that sandbox
 
 ## Probe
 
+The probe bypasses the production app's instance-lock and Accessibility
+preconditions so it can isolate an attempted tap creation. A successful
+probe alone is not evidence that the full sandboxed app works.
+
 `AppStoreProbe/DockStopProbe.xcodeproj` is a standalone Xcode app target with a local dependency on `DockStopCore`. It requests only `com.apple.security.app-sandbox = true`. Its bundle ID, `app.dockstop.appstore-probe`, is for testing only. The probe does not share preferences or a signing identity with the baseline.
 
 On explicit **Attach to Dock**, the probe snapshots the display geometry and allows the main display. It installs a `.defaultTap` with `CGEvent.tapCreateForPid` on the current `com.apple.dock` PID, subscribes only to `.mouseMoved`, and returns `nil` when the shared rule matches. It does not use AX or event-access preflight results to gate the attempt. Reopen the menu to see the tap creation result, attempted and current Dock PIDs, current enablement, `AXIsProcessTrusted`, `CGPreflightPostEventAccess`, `CGPreflightListenEventAccess`, mouse-move callbacks and suppressed-event counts. No input content or coordinates are retained or logged. The probe deliberately does not request permission, reattach automatically or recover a disabled tap; attach again after a Dock restart or display layout change.
@@ -106,6 +110,34 @@ Neither probe emitted stderr. `tapCreateForPid` returned no separate error value
 The capture also listed `siriknowledged(703) deny(1) file-read-data` against the control app bundle (and four duplicate reports), not a denial against control PID 8380. Both builds reported nonfatal AppIntents metadata and traditional headermap warnings.
 
 **Interpretation:** Neither probe could create the active tap in this session. Synthetic movement was not attempted because there was no tap to receive callbacks. The denied Mach lookup shows the sandbox was active, but does not establish why the creation call returned `nil`; the unsandboxed control also returned `nil` with all three permission checks false. Results with permission granted, real display behavior, and App Review remain unverified.
+
+## Production app release gates
+
+- **Instance lock:** The initial sandboxed app was denied access to
+  `~/Library/.app.dockstop.filter.lock`. DockStop now locks inside the app's
+  Application Support directory or the configured App Group container.
+  On the macOS 26.6.2 VM, the sandbox-only, ad-hoc signed app held the lock
+  in its container (a second `flock` returned `EWOULDBLOCK`), and a later
+  community launch reported the App Store edition as a conflict.
+  The sandboxed production app reached the Accessibility permission gate,
+  not tap creation: trust and event-posting preflight were both false.
+  Verify shared locking with authorized builds when the
+  [optional App Group](BUILDING.md#edition-switching-and-instance-locks)
+  is configured on both.
+- **Permission and Dock behavior:** With permissions granted on a test Mac,
+  verify that the signed sandboxed candidate reads Dock orientation
+  correctly (including left/right rejection), attaches its active Dock-only
+  tap and actually prevents relocation on extended displays. The probe
+  comparison above is not a substitute for those tests.
+- **Privacy manifest:** The manifest declares app-owned defaults (`CA92.1`),
+  local elapsed-time calculations (`35F9.1`), and `fstat` on the lock
+  within the app or group container (`C617.1`). Apple’s
+  [required-reason API list](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
+  does not list the `CFPreferences` APIs used to read Dock orientation.
+  No disk-space API is used. Run Apple's validation on the final build.
+- **Review:** Confirm the approved entitlement and permission path and run
+  Apple's validation on the signed archive. A working sandboxed app isn't
+  itself an App Review approval.
 
 ## Physical multi-display validation (Steve) — PENDING
 

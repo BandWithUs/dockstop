@@ -1,4 +1,6 @@
 /.build/
 /build/
+/App/*.xcodeproj/xcuserdata/
+/App/*.xcodeproj/project.xcworkspace/xcuserdata/
 /AppStoreProbe/*.xcodeproj/xcuserdata/
 /AppStoreProbe/*.xcodeproj/project.xcworkspace/xcuserdata/

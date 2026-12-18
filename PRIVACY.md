@@ -12,8 +12,9 @@ not log input contents, modify the pointer, or suppress input globally.
 Settings & Diagnostics displays local permission and filter status, an
 aggregate filtered-event count, and the installed app's identity and path.
 
-Display selection and setup state are stored in local app preferences. A
-local per-user lock prevents overlapping current editions from owning a filter.
+Display selection and setup state are stored in local app preferences.
+DockStop uses a local lock and running-app discovery to avoid conflicts with
+other editions.
 If you opt into start at login, macOS stores a visible Login Item; you can
 disable it in DockStop or System Settings. You grant or revoke Accessibility
 access through System Settings.

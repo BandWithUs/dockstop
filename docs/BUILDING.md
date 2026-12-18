@@ -31,7 +31,89 @@ moved copies can need reauthorization. Do not overwrite or re-sign an existing
 DockStay v0.2 or community install. For pure logic only, `swift test` and
 `swift test -c release` also work on Linux; they do not build a Mac app.
 
+## Mac App Store
+
+The `DockStop-AppStore` scheme builds the same `App/` sources and
+`DockStopCore` as the community scheme, under the proposed
+`app.dockstop.mas` identity. It uses only the App Sandbox entitlement, a
+generated menu-bar app Info.plist, and the bundled privacy manifest. For a
+compile-only check (no signing credentials):
+
+```sh
+scripts/package-appstore.sh --unsigned
+```
+
+After confirming the App Store Connect reservation and App ID, supply actual
+values on the authorized Mac to archive and export a local test candidate.
+Clear the [sandbox release gates](appstore-feasibility.md#production-app-release-gates)
+before any upload or submission:
+
+```sh
+VERSION=REPLACE_WITH_MARKETING_VERSION \
+BUILD_NUMBER=REPLACE_WITH_BUILD_NUMBER \
+APPLE_TEAM_ID=REPLACE_WITH_TEAM_ID \
+MAS_APP_SIGNING_IDENTITY='REPLACE_WITH_APP_DISTRIBUTION_IDENTITY' \
+MAS_INSTALLER_SIGNING_IDENTITY='REPLACE_WITH_MAC_INSTALLER_DISTRIBUTION_IDENTITY' \
+MAS_PROFILE_SPECIFIER='REPLACE_WITH_MAC_APP_STORE_PROFILE_NAME_OR_UUID' \
+scripts/package-appstore.sh --export
+```
+
+The archive and local export are under `build/appstore/`. This command does
+not upload, submit, or manage App Store Connect records. Inspect the archived
+app's signature, entitlements and embedded profile and verify the exported
+installer signature with `pkgutil --check-signature` before handing it off.
+See the [listing and submission checklist](appstore-listing.md).
+
+### Edition switching and instance locks
+
+Both editions install as `/Applications/DockStop.app` despite having distinct
+bundle IDs. Quit DockStop and remove the App Store edition from
+`/Applications` before installing through Homebrew. Before installing from the
+App Store, quit and uninstall the Homebrew cask so its copy is removed from
+`/Applications`. Do not overwrite one edition with the other; grant permission
+to the newly installed copy.
+
+By default, the filter lock lives in each edition's Application Support folder
+(inside the app container for the App Store edition). Copies of the same edition
+share that lock. Across different editions, running-app discovery elects the
+earliest launch (PID breaks ties). This detects conflicts and relinquishes the
+filter when an earlier copy becomes visible; it is not an atomic lock across
+editions during simultaneous startup.
+
+For atomic exclusion across same-team signed builds, set
+`DOCKSTOP_APP_GROUP_TEAM_ID` to the actual signing team ID for **both** local
+packaging scripts. The optional signed entitlement is
+`<TEAM_ID>.app.dockstop.shared`; confirm the same entitlement and accessible
+group container on each authorized test build, and ensure the App Store profile
+supports the requested entitlement. The unsigned/development builds and the
+GitHub draft workflow do not configure an App Group. If any running edition
+doesn't have access to the same group, cross-edition conflict detection relies on
+running-app discovery.
+
 ## Community distribution (Developer ID)
+
+Homebrew distributes the community edition for free. The `DockStop-Community`
+scheme uses the same app sources without App Sandbox. To build the unsigned
+Apple silicon app locally, use `scripts/package-community.sh --unsigned`.
+
+For a maintainer-approved signed package, install the authorized Developer ID
+Application identity and configure an authorized `notarytool` keychain
+profile (keep credentials in Keychain, not in the repository). Run:
+
+```sh
+VERSION=REPLACE_WITH_RELEASE_VERSION \
+BUILD_NUMBER=REPLACE_WITH_BUILD_NUMBER \
+DEVELOPER_ID_APPLICATION_IDENTITY='REPLACE_WITH_DEVELOPER_ID_APPLICATION_IDENTITY' \
+NOTARY_KEYCHAIN_PROFILE=REPLACE_WITH_NOTARY_KEYCHAIN_PROFILE \
+scripts/package-community.sh --notarize
+```
+
+The script submits only for notarization, staples and checks the signed app,
+and writes the final `DockStop-VERSION-arm64.zip` and `SHA256SUMS` under
+`build/community/VERSION/`. It does not create a tag, publish a release, or
+push a tap. Continue with the artifact and cask checks below.
+
+### Alternative: GitHub draft workflow
 
 The [release workflow](../.github/workflows/release.yml) is a scaffold for the
 maintainer, not permission to ship. It builds Apple silicon from source, stages
@@ -81,9 +163,12 @@ A separate job verifies the checksum and creates only a GitHub **draft** with
 generated notes. It will fail if a release already exists for the tag; review
 or recover that draft manually, rather than rewriting a tag.
 
+### Verify the final community package
+
 Before any separately approved publication, review the notes (including known
-limitations), download the draft assets together, run `shasum -a 256 -c SHA256SUMS`,
-and extract the verified archive with Archive Utility or `ditto -x -k`. Check
+limitations), collect the local or draft assets together, run
+`shasum -a 256 -c SHA256SUMS`, and extract the verified archive with Archive
+Utility or `ditto -x -k`. Check
 `codesign --verify --strict --verbose=2 DockStop.app`,
 `xcrun stapler validate DockStop.app`, and
 `spctl --assess --type execute --verbose=4 DockStop.app` on a dedicated Mac.

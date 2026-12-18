@@ -136,10 +136,11 @@ final class DockStop: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let current = RunningInstance(pid: app.processIdentifier, bundleID: id,
             launchedAt: app.launchDate?.timeIntervalSince1970 ?? 0)
-        let result = instanceDisposition(current: current, running: peers, lease: lease.acquire(), alreadyOwner: alreadyOwner)
-        if result == .proceed {
-            alreadyOwner = true
-        } else if !alreadyOwner {
+        let result = instanceDisposition(current: current, running: peers,
+            lease: lease.acquire(edition: edition), alreadyOwner: alreadyOwner)
+        alreadyOwner = result == .proceed
+        if !alreadyOwner {
+            stopTap()
             lease.release()
         }
         return result
