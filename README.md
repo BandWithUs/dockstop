@@ -21,11 +21,21 @@ Relaunching the same edition brings its existing settings window forward. Only o
 - On macOS with Xcode 15 or newer, run `scripts/build-dev.sh`. It runs XCTest and produces the locally ad-hoc signed `build/DockStopDev.app` under the `app.dockstop.dev` identity. This is a development build, not an upgrade to v0.2.
 - The [App Sandbox probe](docs/appstore-feasibility.md) tests the Dock-only filter separately. In the VM test, neither the sandboxed probe nor the unsandboxed control could attach without permission. Testing with permission granted and physical displays is still pending.
 
-See the [source build and release guide](docs/BUILDING.md), [compatibility
-matrix](docs/COMPATIBILITY-MATRIX.md), [test evidence](docs/testing.md), and
-[physical Mac acceptance checklist](docs/ACCEPTANCE-CHECKLIST.md). The
-[Homebrew tap](packaging/homebrew-tap/) and community release are scaffolds;
-no package is published by this work.
+## Distribution
+
+- **Homebrew — free:** The community [cask template](packaging/homebrew-tap/)
+  installs the Developer ID–signed, notarized Apple silicon build once a
+  release and tap are published.
+- **Mac App Store — $4.99 USD upfront, if feasible:** See the
+  [listing draft](docs/appstore-listing.md) and
+  [sandbox release gates](docs/appstore-feasibility.md#production-app-release-gates).
+  The two editions use the same core features; there are no subscriptions,
+  paywalls, accounts, or telemetry.
+
+Nothing has been published or submitted. See the
+[source build and release guide](docs/BUILDING.md),
+[compatibility matrix](docs/COMPATIBILITY-MATRIX.md), [test evidence](docs/testing.md),
+and [physical Mac acceptance checklist](docs/ACCEPTANCE-CHECKLIST.md).
 
 See [support](SUPPORT.md), [privacy](PRIVACY.md), [contributing](CONTRIBUTING.md),
 and the [changelog](CHANGELOG.md). The [MIT license text](LICENSE) is provisional

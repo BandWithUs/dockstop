@@ -29,3 +29,8 @@ The product is now **DockStop**. The installed DockStay v0.2 app (`local.stevem.
 A rename that ships a new bundle/signing identity must be treated as a new permission entry; the old grant does not automatically carry over. Coordinate the controlled upgrade with the owner: quit the old copy, verify the new signed app and have the owner grant permission to it, test the actual filter, and leave the old entry in place unless the owner chooses to remove it. Do not replace or re-sign the installed prototype during development.
 
 Current DockStop builds serialize filter ownership through an advisory lock in the real user's Library directory. A build that cannot access the shared lock (including a sandboxed build without access) fails closed. The standalone legacy and probe apps do not hold that lock; DockStop refuses to attach when it detects them and detaches if they appear later. Quit them before launch: the unchanged builds cannot be made to participate atomically by this app. Shared-lock access and active filtering remain to be validated for signed, sandboxed distribution.
+
+The [release package](BUILDING.md) provides local packaging for the free
+Homebrew community build and the proposed $4.99 USD App Store build. It does
+not publish either edition. The [App Store release gates](appstore-feasibility.md#production-app-release-gates)
+and physical multi-display checks remain open.

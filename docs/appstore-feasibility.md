@@ -4,6 +4,10 @@ Apple requires App Sandbox for Mac App Store apps. Apple DTS [notes that sandbox
 
 ## Probe
 
+The probe bypasses the production app's instance-lock and Accessibility
+preconditions so it can isolate an attempted tap creation. A successful
+probe alone is not evidence that the full sandboxed app works.
+
 `AppStoreProbe/DockStopProbe.xcodeproj` is a standalone Xcode app target with a local dependency on `DockStopCore`. It requests only `com.apple.security.app-sandbox = true`. Its bundle ID, `app.dockstop.appstore-probe`, is for testing only. The probe does not share preferences or a signing identity with the baseline.
 
 On explicit **Attach to Dock**, the probe snapshots the display geometry and allows the main display. It installs a `.defaultTap` with `CGEvent.tapCreateForPid` on the current `com.apple.dock` PID, subscribes only to `.mouseMoved`, and returns `nil` when the shared rule matches. It does not use AX or event-access preflight results to gate the attempt. Reopen the menu to see the tap creation result, attempted and current Dock PIDs, current enablement, `AXIsProcessTrusted`, `CGPreflightPostEventAccess`, `CGPreflightListenEventAccess`, mouse-move callbacks and suppressed-event counts. No input content or coordinates are retained or logged. The probe deliberately does not request permission, reattach automatically or recover a disabled tap; attach again after a Dock restart or display layout change.
@@ -106,6 +110,31 @@ Neither probe emitted stderr. `tapCreateForPid` returned no separate error value
 The capture also listed `siriknowledged(703) deny(1) file-read-data` against the control app bundle (and four duplicate reports), not a denial against control PID 8380. Both builds reported nonfatal AppIntents metadata and traditional headermap warnings.
 
 **Interpretation:** Neither probe could create the active tap in this session. Synthetic movement was not attempted because there was no tap to receive callbacks. The denied Mach lookup shows the sandbox was active, but does not establish why the creation call returned `nil`; the unsandboxed control also returned `nil` with all three permission checks false. Results with permission granted, real display behavior, and App Review remain unverified.
+
+## Production app release gates
+
+- **Shared lock:** The production app tries to create/open
+  `~/Library/.app.dockstop.filter.lock` outside its sandbox container. It
+  fails closed if it cannot acquire the lock, before attempting the tap.
+  On macOS 26.6.2 (25G83), the production app ad-hoc signed with only App
+  Sandbox was denied at startup. The kernel reported
+  `Sandbox: DockStop(15789) deny(1) file-write-create /Users/devin/Library/.app.dockstop.filter.lock`.
+  Resolve and validate shared ownership with the signed candidate without
+  bypassing App Sandbox or weakening single-filter protection.
+- **Permission and Dock behavior:** With permissions granted on a test Mac,
+  verify that the signed sandboxed candidate reads Dock orientation
+  correctly (including left/right rejection), attaches its active Dock-only
+  tap and actually prevents relocation on extended displays. The probe
+  comparison above is not a substitute for those tests.
+- **Privacy manifest:** The draft declares app-owned defaults (`CA92.1`)
+  and local elapsed-time calculations (`35F9.1`). Before submission,
+  resolve Apple’s [required-reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
+  requirements for the production app's cross-domain Dock preference read
+  and the shared-lock metadata check (`fstat`). Do not declare a
+  container-only or user-granted reason for access that does not qualify.
+- **Review:** Confirm the approved entitlement and permission path and run
+  Apple's validation on the signed archive. A working sandboxed app isn't
+  itself an App Review approval.
 
 ## Physical multi-display validation (Steve) — PENDING
 

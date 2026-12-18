@@ -6,7 +6,7 @@ cask "dockstop" do
   url "https://github.com/REPLACE_WITH_OWNER/REPLACE_WITH_RELEASE_REPO/releases/download/v#{version}/DockStop-#{version}-arm64.zip"
   name "DockStop"
   desc "Keep the bottom Dock on a chosen display"
-  homepage "https://github.com/REPLACE_WITH_OWNER/REPLACE_WITH_RELEASE_REPO"
+  homepage "https://dockstop.app/"
 
   depends_on arch: :arm64, macos: :ventura
 
@@ -15,7 +15,8 @@ cask "dockstop" do
   uninstall quit: "app.dockstop.community"
 
   caveats <<~EOS
-    Open DockStop and grant the installed copy Accessibility access in System
-    Settings to enable Dock hover filtering. Login launch is opt-in in DockStop.
+    To enable Dock hover filtering, grant the installed copy access in System
+    Settings → Privacy & Security → Accessibility (or Device Control and Data
+    Access). Start at login is opt-in.
   EOS
 end

@@ -1,9 +1,11 @@
 # DockStop Homebrew tap scaffold
 
-This directory is a template, not a live tap. It installs only the signed,
+This is the free community edition's tap template, not a live tap. It installs only the signed,
 notarized Apple silicon community app for macOS 13 or later (deployment
 target, not a runtime compatibility claim). See the
 [compatibility matrix](../../docs/COMPATIBILITY-MATRIX.md) for evidence.
+Prepare and verify the final ZIP using the [community release checklist](../../docs/BUILDING.md#community-distribution-developer-id);
+do not point a cask at a local, unsigned, or draft-only download.
 
 After release approval, a maintainer can copy `Casks/dockstop.rb` into the
 `Casks/` directory of `REPLACE_WITH_TAP_OWNER/homebrew-dockstop`. Replace
