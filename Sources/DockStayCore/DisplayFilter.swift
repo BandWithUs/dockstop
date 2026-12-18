@@ -1,4 +1,8 @@
+#if canImport(CoreGraphics)
+import CoreGraphics
+#else
 import Foundation
+#endif
 
 // Quartz event coordinates and CGDisplayBounds both use a top-left origin.
 public struct DisplayEdge {
