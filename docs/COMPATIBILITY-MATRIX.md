@@ -12,7 +12,7 @@ Dock relocation is blocked.
 | macOS, Intel x86_64 | Local native source build path only; community ZIP/cask are arm64-only | No Intel macOS build verified here | Pending; no Intel support claim |
 | Linux x86_64 | Pure Swift logic only; no app | Prior debug/release results in [testing](testing.md) | Not applicable |
 | macOS version unrecorded, arm64 v0.2 artifact | Legacy DockStay, not the current DockStop build | Owner report only; see [baseline evidence](STATUS.md#baseline-audit) | Not current evidence |
-| Physical Mac, matching Apple signing identity | App Store sandbox probe | [Separate protocol](appstore-feasibility.md); no signed runtime verification | Pending; no App Store support claim |
+| macOS 26.6.2 (25G83), arm64 VM | Ad-hoc signed App Sandbox probe and unsandboxed control | [Both tap attempts returned nil without permission](appstore-feasibility.md#observed-on-the-macos-vm--2026-12-18); sandbox feasibility remains inconclusive | Pending; no App Store support claim |
 
 The intended setup is a bottom-positioned Dock, extended physical displays and
 **Displays have separate Spaces** enabled. Left and right Dock positions are

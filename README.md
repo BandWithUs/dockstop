@@ -19,7 +19,7 @@ Relaunching the same edition brings its existing settings window forward. Only o
 
 - With Swift 5.9 or newer, run `swift test` and `swift test -c release` on macOS or Linux for the pure filter, instance, health and display logic.
 - On macOS with Xcode 15 or newer, run `scripts/build-dev.sh`. It runs XCTest and produces the locally ad-hoc signed `build/DockStopDev.app` under the `app.dockstop.dev` identity. This is a development build, not an upgrade to v0.2.
-- The [App Sandbox probe](docs/appstore-feasibility.md) tests the Dock-only filtering operation separately from the development app. Actual sandbox and hardware results are pending.
+- The [App Sandbox probe](docs/appstore-feasibility.md) tests the Dock-only filter separately. In the VM test, neither the sandboxed probe nor the unsandboxed control could attach without permission. Testing with permission granted and physical displays is still pending.
 
 See the [source build and release guide](docs/BUILDING.md), [compatibility
 matrix](docs/COMPATIBILITY-MATRIX.md), [test evidence](docs/testing.md), and
