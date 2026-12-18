@@ -9,8 +9,8 @@ current shell's architecture and targets macOS 13. For evidence and limits
 by OS and architecture, see the [compatibility matrix](COMPATIBILITY-MATRIX.md).
 
 ```sh
-git clone https://github.com/BandWithUs/dockstay.git
-cd dockstay
+git clone https://github.com/BandWithUs/dockstop.git
+cd dockstop
 git checkout --detach <COMMIT_OR_TAG_TO_BUILD>
 swift test -c release
 scripts/build-dev.sh
