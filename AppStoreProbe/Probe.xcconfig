@@ -1,5 +1,5 @@
 PRODUCT_NAME = DockStopProbe
-PRODUCT_BUNDLE_IDENTIFIER = invalid.placeholder.dockstop.appstore-probe
+PRODUCT_BUNDLE_IDENTIFIER = app.dockstop.appstore-probe
 CURRENT_PROJECT_VERSION = 1
 MARKETING_VERSION = 0.1
 GENERATE_INFOPLIST_FILE = YES

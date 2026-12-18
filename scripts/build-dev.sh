@@ -10,7 +10,7 @@ fi
 swift test
 
 target="$(uname -m)-apple-macosx13.0"
-bundle_id=invalid.placeholder.dockstop.dev
+bundle_id=app.dockstop.dev
 app=build/DockStopDev.app
 core=build/dev-core
 mkdir -p "$app/Contents/MacOS" "$core"
@@ -35,4 +35,4 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 codesign --force --sign - --identifier "$bundle_id" "$app"
-printf '%s\n' "Built $app (ad-hoc signed, placeholder development identity)."
+printf '%s\n' "Built $app (ad-hoc signed, development identity: $bundle_id)."

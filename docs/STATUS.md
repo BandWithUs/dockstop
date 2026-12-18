@@ -14,12 +14,12 @@
 | --- | --- |
 | Linux x86_64, Swift 6.4.4 | Pure tests only, debug and release |
 | Supplied arm64 v0.2 on owner's extended-display Mac | Owner report only; OS version/build unrecorded |
-| New macOS development app; macOS 13 deployment target | Build via macOS CI; runtime and minimum supported OS pending |
-| Signed sandboxed probe on a physical Mac | Pending; unsigned CI probe is compile-only |
+| New macOS development app; macOS 13 deployment target | Builds in macOS CI; runtime and minimum supported OS pending |
+| Signed sandboxed probe on a physical Mac | Pending; macOS CI builds the probe with signing disabled |
 | Intel, different macOS builds, scaling/mirroring/full-screen Spaces | Pending; no compatibility claim |
 
 ## Build identities
 
-The product is now **DockStop**. The installed DockStay v0.2 app (`local.stevem.dockstay`) and its archive are unchanged. `invalid.placeholder.dockstop.dev` and `invalid.placeholder.dockstop.appstore-probe` are separate local test placeholders. Production identities remain [undecided](DECISIONS-NEEDED.md).
+The product is now **DockStop**. The installed DockStay v0.2 app (`local.stevem.dockstay`) and its archive are unchanged. `app.dockstop.dev` and `app.dockstop.appstore-probe` are separate test identities. Production identities are [proposed, not finalized](DECISIONS-NEEDED.md).
 
 A rename that ships a new bundle/signing identity must be treated as a new permission entry; the old grant does not automatically carry over. Coordinate the controlled upgrade with the owner: quit the old copy, verify the new signed app and have the owner grant permission to it, test the actual filter, and leave the old entry in place unless the owner chooses to remove it. Do not replace or re-sign the installed prototype during development. Automatic duplicate/cross-edition enforcement is still [backlogged](BACKLOG.md).
