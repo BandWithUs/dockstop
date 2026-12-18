@@ -78,3 +78,7 @@ if [ ! -s "$run_dir/probe.log" ]; then
     echo 'Probe produced no diagnostics; check the launch and stderr logs.' >&2
     exit 1
 fi
+if [ "$mode" != --manual ] && ! grep -Fqx '[end of timed window]' "$run_dir/probe.log"; then
+    echo 'Probe exited before the 20-second window completed; diagnostics are incomplete.' >&2
+    exit 1
+fi
