@@ -28,6 +28,7 @@
 				000000000000000000000018,
 				000000000000000000000019,
 				00000000000000000000001C,
+				00000000000000000000001E,
 				000000000000000000000003,
 			);
 			sourceTree = "<group>";
@@ -85,6 +86,7 @@
 		00000000000000000000001B = {isa = XCBuildConfiguration; baseConfigurationReference = 00000000000000000000001C; buildSettings = {}; name = Community;};
 		00000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Community.xcconfig; sourceTree = "<group>";};
 		00000000000000000000001D = {isa = PBXBuildFile; fileRef = 000000000000000000000019;};
+		00000000000000000000001E = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DockStopAppStoreGroup.entitlements; sourceTree = "<group>";};
 	};
 	rootObject = 000000000000000000000001;
 }

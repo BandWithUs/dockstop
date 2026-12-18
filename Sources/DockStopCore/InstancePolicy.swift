@@ -1,9 +1,16 @@
+import Foundation
+
 public enum DockStopEdition: String, CaseIterable {
     case development = "app.dockstop.dev"
     case community = "app.dockstop.community"
     case appStore = "app.dockstop.mas"
     case legacy = "local.stevem.dockstay"
     case probe = "app.dockstop.appstore-probe"
+}
+
+public func instanceLockURL(edition: DockStopEdition, applicationSupport: URL?, groupContainer: URL?) -> URL? {
+    let directory = groupContainer ?? applicationSupport?.appendingPathComponent(edition.rawValue, isDirectory: true)
+    return directory?.appendingPathComponent("filter.lock", isDirectory: false)
 }
 
 public struct RunningInstance: Equatable {
@@ -45,7 +52,6 @@ public func instanceDisposition(current: RunningInstance, running: [RunningInsta
     }) {
         return .conflict(foreignFilter.bundleID)
     }
-    if lease == .owned && alreadyOwner { return .proceed }
     let possibleOwners = lease == .owned ? earlierPeers : peers
     if let otherEdition = possibleOwners.first(where: { $0.bundleID != current.bundleID }) {
         return .conflict(otherEdition.bundleID)

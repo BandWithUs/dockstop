@@ -28,7 +28,13 @@ brew uninstall --cask REPLACE_WITH_TAP_OWNER/dockstop/dockstop
 ```
 
 The cask copies `DockStop.app` into the Applications directory selected by
-Homebrew. It does not change macOS privacy permissions (TCC), disable
+Homebrew. With the default `/Applications`, quit and remove the App Store
+edition from that directory before installing with Homebrew. Before
+installing the App Store edition, quit and uninstall the cask to remove the
+community copy from `/Applications`. The edition-specific bundle IDs do not
+change the shared filename.
+
+The cask does not change macOS privacy permissions (TCC), disable
 Gatekeeper, install login agents, or register a login item. Open DockStop
 and grant access to that copy in **System Settings → Privacy & Security →
 Accessibility** if you want filtering; login launch is off by default and can

@@ -35,11 +35,21 @@ if [ -e "$archive" ] || [ -e "$dir/export" ]; then
     exit 1
 fi
 
+set --
+if [ -n "${DOCKSTOP_APP_GROUP_TEAM_ID:-}" ]; then
+    if [ "$DOCKSTOP_APP_GROUP_TEAM_ID" != "$APPLE_TEAM_ID" ]; then
+        printf '%s\n' 'DOCKSTOP_APP_GROUP_TEAM_ID must match APPLE_TEAM_ID.' >&2
+        exit 2
+    fi
+    set -- CODE_SIGN_ENTITLEMENTS=DockStopAppStoreGroup.entitlements \
+        DOCKSTOP_APP_GROUP_TEAM_ID="$DOCKSTOP_APP_GROUP_TEAM_ID"
+fi
+
 xcodebuild -project "$project" -scheme DockStop-AppStore -configuration AppStore \
     -destination 'generic/platform=macOS' -derivedDataPath "$dir/DerivedData" \
     -archivePath "$archive" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
     CODE_SIGN_IDENTITY="$MAS_APP_SIGNING_IDENTITY" PROVISIONING_PROFILE_SPECIFIER="$MAS_PROFILE_SPECIFIER" \
-    MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive
+    MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" "$@" archive
 
 options="$dir/ExportOptions.plist"
 /usr/bin/plutil -create xml1 "$options"

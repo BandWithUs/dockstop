@@ -64,6 +64,32 @@ app's signature, entitlements and embedded profile and verify the exported
 installer signature with `pkgutil --check-signature` before handing it off.
 See the [listing and submission checklist](appstore-listing.md).
 
+### Edition switching and instance locks
+
+Both editions install as `/Applications/DockStop.app` despite having distinct
+bundle IDs. Quit DockStop and remove the App Store edition from
+`/Applications` before installing through Homebrew. Before installing from the
+App Store, quit and uninstall the Homebrew cask so its copy is removed from
+`/Applications`. Do not overwrite one edition with the other; grant permission
+to the newly installed copy.
+
+By default, the filter lock lives in each edition's Application Support folder
+(inside the app container for the App Store edition). Copies of the same edition
+share that lock. Across different editions, running-app discovery elects the
+earliest launch (PID breaks ties). This detects conflicts and relinquishes the
+filter when an earlier copy becomes visible; it is not an atomic lock across
+editions during simultaneous startup.
+
+For atomic exclusion across same-team signed builds, set
+`DOCKSTOP_APP_GROUP_TEAM_ID` to the actual signing team ID for **both** local
+packaging scripts. The optional signed entitlement is
+`<TEAM_ID>.app.dockstop.shared`; confirm the same entitlement and accessible
+group container on each authorized test build, and ensure the App Store profile
+supports the requested entitlement. The unsigned/development builds and the
+GitHub draft workflow do not configure an App Group. If any running edition
+doesn't have access to the same group, cross-edition conflict detection relies on
+running-app discovery.
+
 ## Community distribution (Developer ID)
 
 Homebrew distributes the community edition for free. The `DockStop-Community`

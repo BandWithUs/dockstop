@@ -113,25 +113,28 @@ The capture also listed `siriknowledged(703) deny(1) file-read-data` against the
 
 ## Production app release gates
 
-- **Shared lock:** The production app tries to create/open
-  `~/Library/.app.dockstop.filter.lock` outside its sandbox container. It
-  fails closed if it cannot acquire the lock, before attempting the tap.
-  On macOS 26.6.2 (25G83), the production app ad-hoc signed with only App
-  Sandbox was denied at startup. The kernel reported
-  `Sandbox: DockStop(15789) deny(1) file-write-create /Users/devin/Library/.app.dockstop.filter.lock`.
-  Resolve and validate shared ownership with the signed candidate without
-  bypassing App Sandbox or weakening single-filter protection.
+- **Instance lock:** The initial sandboxed app was denied access to
+  `~/Library/.app.dockstop.filter.lock`. DockStop now locks inside the app's
+  Application Support directory or the configured App Group container.
+  On the macOS 26.6.2 VM, the sandbox-only, ad-hoc signed app held the lock
+  in its container (a second `flock` returned `EWOULDBLOCK`), and a later
+  community launch reported the App Store edition as a conflict.
+  The sandboxed production app reached the Accessibility permission gate,
+  not tap creation: trust and event-posting preflight were both false.
+  Verify shared locking with authorized builds when the
+  [optional App Group](BUILDING.md#edition-switching-and-instance-locks)
+  is configured on both.
 - **Permission and Dock behavior:** With permissions granted on a test Mac,
   verify that the signed sandboxed candidate reads Dock orientation
   correctly (including left/right rejection), attaches its active Dock-only
   tap and actually prevents relocation on extended displays. The probe
   comparison above is not a substitute for those tests.
-- **Privacy manifest:** The draft declares app-owned defaults (`CA92.1`)
-  and local elapsed-time calculations (`35F9.1`). Before submission,
-  resolve Apple’s [required-reason API](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
-  requirements for the production app's cross-domain Dock preference read
-  and the shared-lock metadata check (`fstat`). Do not declare a
-  container-only or user-granted reason for access that does not qualify.
+- **Privacy manifest:** The manifest declares app-owned defaults (`CA92.1`),
+  local elapsed-time calculations (`35F9.1`), and `fstat` on the lock
+  within the app or group container (`C617.1`). Apple’s
+  [required-reason API list](https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api)
+  does not list the `CFPreferences` APIs used to read Dock orientation.
+  No disk-space API is used. Run Apple's validation on the final build.
 - **Review:** Confirm the approved entitlement and permission path and run
   Apple's validation on the signed archive. A working sandboxed app isn't
   itself an App Review approval.

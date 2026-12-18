@@ -40,8 +40,22 @@ fi
 
 ditto "$app" "$release/DockStop.app"
 app="$release/DockStop.app"
+set --
+if [ -n "${DOCKSTOP_APP_GROUP_TEAM_ID:-}" ]; then
+    if [ "${#DOCKSTOP_APP_GROUP_TEAM_ID}" -ne 10 ] ||
+        ! printf '%s\n' "$DOCKSTOP_APP_GROUP_TEAM_ID" | grep -Eq '^[A-Z0-9]{10}$'; then
+        printf '%s\n' 'DOCKSTOP_APP_GROUP_TEAM_ID must be the 10-character Developer ID team ID.' >&2
+        exit 2
+    fi
+    entitlements="$release/AppGroup.entitlements"
+    /usr/bin/plutil -create xml1 "$entitlements"
+    /usr/bin/plutil -insert 'com\.apple\.security\.application-groups' -xml '<array/>' "$entitlements"
+    /usr/bin/plutil -insert 'com\.apple\.security\.application-groups.0' -string \
+        "$DOCKSTOP_APP_GROUP_TEAM_ID.app.dockstop.shared" "$entitlements"
+    set -- --entitlements "$entitlements"
+fi
 /usr/bin/codesign --force --sign "$DEVELOPER_ID_APPLICATION_IDENTITY" \
-    --identifier app.dockstop.community --options runtime --timestamp "$app"
+    --identifier app.dockstop.community --options runtime --timestamp "$@" "$app"
 /usr/bin/codesign --verify --strict --verbose=2 "$app"
 
 cd "$release"
