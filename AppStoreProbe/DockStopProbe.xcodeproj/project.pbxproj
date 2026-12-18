@@ -38,14 +38,14 @@
 			buildPhases = (000000000000000000000008, 000000000000000000000009);
 			buildRules = ();
 			dependencies = ();
-			name = DockStayProbe;
+			name = DockStopProbe;
 			packageProductDependencies = (00000000000000000000000B);
-			productName = DockStayProbe;
+			productName = DockStopProbe;
 			productReference = 000000000000000000000006;
 			productType = "com.apple.product-type.application";
 		};
 		000000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>";};
-		000000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DockStayProbe.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		000000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DockStopProbe.app; sourceTree = BUILT_PRODUCTS_DIR;};
 		000000000000000000000007 = {isa = PBXBuildFile; fileRef = 000000000000000000000005;};
 		000000000000000000000008 = {
 			isa = PBXSourcesBuildPhase;
@@ -60,7 +60,7 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		00000000000000000000000A = {isa = XCLocalSwiftPackageReference; relativePath = "..";};
-		00000000000000000000000B = {isa = XCSwiftPackageProductDependency; productName = DockStayCore;};
+		00000000000000000000000B = {isa = XCSwiftPackageProductDependency; productName = DockStopCore;};
 		00000000000000000000000C = {
 			isa = XCConfigurationList;
 			buildConfigurations = (00000000000000000000000E, 00000000000000000000000F);
@@ -97,7 +97,7 @@
 		};
 		000000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Probe.xcconfig; sourceTree = "<group>";};
 		000000000000000000000013 = {isa = PBXBuildFile; productRef = 00000000000000000000000B;};
-		000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DockStayProbe.entitlements; sourceTree = "<group>";};
+		000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DockStopProbe.entitlements; sourceTree = "<group>";};
 	};
 	rootObject = 000000000000000000000001;
 }

@@ -27,6 +27,6 @@ jobs:
         run: scripts/build-dev.sh
       - name: Build App Sandbox probe (compile only)
         run: >-
-          xcodebuild -project AppStoreProbe/DockStayProbe.xcodeproj
-          -scheme DockStayProbe -configuration Release -derivedDataPath build/probe-ci
+          xcodebuild -project AppStoreProbe/DockStopProbe.xcodeproj
+          -scheme DockStopProbe -configuration Release -derivedDataPath build/probe-ci
           CODE_SIGNING_ALLOWED=NO build

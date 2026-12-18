@@ -4,19 +4,19 @@ Apple requires App Sandbox for Mac App Store apps. Apple DTS [notes that sandbox
 
 ## Probe
 
-`AppStoreProbe/DockStayProbe.xcodeproj` is a standalone Xcode app target with a local dependency on `DockStayCore`. It requests only `com.apple.security.app-sandbox = true`. Its bundle ID, `invalid.placeholder.dockstay.appstore-probe`, is for testing only. The probe does not share preferences or a signing identity with the baseline.
+`AppStoreProbe/DockStopProbe.xcodeproj` is a standalone Xcode app target with a local dependency on `DockStopCore`. It requests only `com.apple.security.app-sandbox = true`. Its bundle ID, `invalid.placeholder.dockstop.appstore-probe`, is for testing only. The probe does not share preferences or a signing identity with the baseline.
 
 On explicit **Attach to Dock**, the probe snapshots the display geometry and allows the main display. It installs a `.defaultTap` with `CGEvent.tapCreateForPid` on the current `com.apple.dock` PID, subscribes only to `.mouseMoved`, and returns `nil` when the shared rule matches. It does not use AX or event-access preflight results to gate the attempt. Reopen the menu to see the tap creation result, attempted and current Dock PIDs, current enablement, `AXIsProcessTrusted`, `CGPreflightPostEventAccess`, `CGPreflightListenEventAccess`, mouse-move callbacks and suppressed-event counts. No input content or coordinates are retained or logged. The probe deliberately does not request permission, reattach automatically or recover a disabled tap; attach again after a Dock restart or display layout change.
 
 ## Run on a physical Mac
 
-1. Use a test Mac with at least two extended displays. Leave separate Spaces enabled and put the Dock on the bottom. Quit other DockStay copies without replacing or re-signing the installed v0.2. Reproduce relocation to a non-main display with no filter running.
+1. Use a test Mac with at least two extended displays. Leave separate Spaces enabled and put the Dock on the bottom. Quit other DockStop copies without replacing or re-signing the installed v0.2. Reproduce relocation to a non-main display with no filter running.
 2. Build and inspect the **signed** probe from the repository root using Xcode 15 or newer:
 
    ```sh
-   xcodebuild -project AppStoreProbe/DockStayProbe.xcodeproj -scheme DockStayProbe \
+   xcodebuild -project AppStoreProbe/DockStopProbe.xcodeproj -scheme DockStopProbe \
      -configuration Release -derivedDataPath build/probe build
-   probe=build/probe/Build/Products/Release/DockStayProbe.app
+   probe=build/probe/Build/Products/Release/DockStopProbe.app
    codesign --verify --strict --verbose=2 "$probe"
    codesign -d --entitlements :- "$probe"
    open "$probe"

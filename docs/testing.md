@@ -1,10 +1,10 @@
-# Testing DockStay
+# Testing DockStop
 
 Run `swift test` and `swift test -c release` from the repository root. Tests use XCTest, not the prototype's `assert` calls, and exercise the pure geometry and saved-display resolution without AppKit.
 
 ## Failure check
 
-On Linux x86_64 with Swift 6.4.4, changing the guard in `Sources/DockStayCore/DisplayFilter.swift` from `point.y >= edge - 3` to `point.y >= edge - 2` produced these results. The mutation was then reverted.
+On Linux x86_64 with Swift 6.4.4, changing the guard in `Sources/DockStopCore/DisplayFilter.swift` from `point.y >= edge - 3` to `point.y >= edge - 2` produced these results. The mutation was then reverted.
 
 | Command | Three-point rule | Temporary two-point rule |
 | --- | --- | --- |

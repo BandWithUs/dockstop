@@ -20,4 +20,6 @@
 
 ## Build identities
 
-The archived `local.stevem.dockstay` is only the original identity. `invalid.placeholder.dockstay.dev` and `invalid.placeholder.dockstay.appstore-probe` are separate local test placeholders. Community and shipping store identities are not assigned. Do not replace or re-sign the installed prototype. Quit other copies before testing; automatic duplicate/cross-edition enforcement is still [backlogged](BACKLOG.md).
+The product is now **DockStop**. The installed DockStay v0.2 app (`local.stevem.dockstay`) and its archive are unchanged. `invalid.placeholder.dockstop.dev` and `invalid.placeholder.dockstop.appstore-probe` are separate local test placeholders. Production identities remain [undecided](DECISIONS-NEEDED.md).
+
+A rename that ships a new bundle/signing identity must be treated as a new permission entry; the old grant does not automatically carry over. Coordinate the controlled upgrade with the owner: quit the old copy, verify the new signed app and have the owner grant permission to it, test the actual filter, and leave the old entry in place unless the owner chooses to remove it. Do not replace or re-sign the installed prototype during development. Automatic duplicate/cross-edition enforcement is still [backlogged](BACKLOG.md).

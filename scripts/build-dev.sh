@@ -10,23 +10,23 @@ fi
 swift test
 
 target="$(uname -m)-apple-macosx13.0"
-bundle_id=invalid.placeholder.dockstay.dev
-app=build/DockStayDev.app
+bundle_id=invalid.placeholder.dockstop.dev
+app=build/DockStopDev.app
 core=build/dev-core
 mkdir -p "$app/Contents/MacOS" "$core"
-xcrun swiftc -target "$target" -O -parse-as-library -emit-library -static -emit-module -module-name DockStayCore \
-    -emit-module-path "$core/DockStayCore.swiftmodule" Sources/DockStayCore/DisplayFilter.swift \
-    -o "$core/libDockStayCore.a"
-xcrun swiftc -target "$target" -O -I "$core" -L "$core" -lDockStayCore App/main.swift \
-    -o "$app/Contents/MacOS/DockStay" -framework AppKit -framework ApplicationServices
+xcrun swiftc -target "$target" -O -parse-as-library -emit-library -static -emit-module -module-name DockStopCore \
+    -emit-module-path "$core/DockStopCore.swiftmodule" Sources/DockStopCore/DisplayFilter.swift \
+    -o "$core/libDockStopCore.a"
+xcrun swiftc -target "$target" -O -I "$core" -L "$core" -lDockStopCore App/main.swift \
+    -o "$app/Contents/MacOS/DockStop" -framework AppKit -framework ApplicationServices
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>DockStay Dev</string>
-<key>CFBundleDisplayName</key><string>DockStay Dev</string>
+<key>CFBundleName</key><string>DockStop Dev</string>
+<key>CFBundleDisplayName</key><string>DockStop Dev</string>
 <key>CFBundleIdentifier</key><string>$bundle_id</string>
-<key>CFBundleExecutable</key><string>DockStay</string>
+<key>CFBundleExecutable</key><string>DockStop</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>0.2</string>

@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-import DockStayCore
+import DockStopCore
 
 final class DisplayFilterTests: XCTestCase {
     private let left = DisplayEdge(id: 1, bounds: CGRect(x: 0, y: 0, width: 200, height: 100))

@@ -1,8 +1,8 @@
 import AppKit
 import ApplicationServices
-import DockStayCore
+import DockStopCore
 
-final class DockStayProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class DockStopProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var status: NSStatusItem!
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
@@ -20,7 +20,7 @@ final class DockStayProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        status.button?.title = "DockStay Probe"
+        status.button?.title = "DockStop Probe"
         let menu = NSMenu()
         menu.delegate = self
         status.menu = menu
@@ -49,7 +49,7 @@ final class DockStayProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let mask = CGEventMask(1) << CGEventType.mouseMoved.rawValue
         let callback: CGEventTapCallBack = { _, type, event, context in
             guard type == .mouseMoved, let context else { return Unmanaged.passUnretained(event) }
-            let probe = Unmanaged<DockStayProbe>.fromOpaque(context).takeUnretainedValue()
+            let probe = Unmanaged<DockStopProbe>.fromOpaque(context).takeUnretainedValue()
             probe.callbacks &+= 1
             if shouldBlockDockHover(event.location, displays: probe.displays, allowed: probe.allowed,
                                     temporarilyUnlocked: event.flags.contains(.maskAlternate)) {
@@ -103,7 +103,7 @@ final class DockStayProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         add("Attach to Dock (allow main display)", action: #selector(attach))
         add("Detach", action: #selector(detach))
-        add("Quit DockStay Probe", action: #selector(quit))
+        add("Quit DockStop Probe", action: #selector(quit))
     }
 
     @objc private func quit() {
@@ -112,6 +112,6 @@ final class DockStayProbe: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 let app = NSApplication.shared
-let delegate = DockStayProbe()
+let delegate = DockStopProbe()
 app.delegate = delegate
 app.run()

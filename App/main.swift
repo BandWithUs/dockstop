@@ -1,8 +1,8 @@
 import AppKit
 import ApplicationServices
-import DockStayCore
+import DockStopCore
 
-final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
+final class DockStop: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var status: NSStatusItem!
     private var eventTap: CFMachPort?
     private var eventSource: CFRunLoopSource?
@@ -18,7 +18,7 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName: "dock.rectangle", accessibilityDescription: "DockStay")
+        status.button?.image = NSImage(systemSymbolName: "dock.rectangle", accessibilityDescription: "DockStop")
         let menu = NSMenu()
         menu.delegate = self
         status.menu = menu
@@ -75,7 +75,7 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let mask = types.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1.rawValue) }
         let callback: CGEventTapCallBack = { _, type, event, context in
             guard let context else { return Unmanaged.passUnretained(event) }
-            let app = Unmanaged<DockStay>.fromOpaque(context).takeUnretainedValue()
+            let app = Unmanaged<DockStop>.fromOpaque(context).takeUnretainedValue()
             if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
                 if let tap = app.eventTap { CGEvent.tapEnable(tap: tap, enable: true) }
                 return Unmanaged.passUnretained(event)
@@ -118,7 +118,7 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func updateStatus() {
         status?.button?.appearsDisabled = paused || eventTap == nil
-        status?.button?.toolTip = paused ? "DockStay paused" : eventTap == nil ? "DockStay needs Accessibility permission" : "DockStay experimental Dock-only filter — hold Option to bypass"
+        status?.button?.toolTip = paused ? "DockStop paused" : eventTap == nil ? "DockStop needs Accessibility permission" : "DockStop experimental Dock-only filter — hold Option to bypass"
     }
 
     func menuWillOpen(_ menu: NSMenu) {
@@ -129,7 +129,7 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(value)
             return value
         }
-        _ = item(paused ? "DockStay — Paused" : eventTap == nil ? "DockStay — Not attached" : "DockStay — Dock-only filter attached")
+        _ = item(paused ? "DockStop — Paused" : eventTap == nil ? "DockStop — Not attached" : "DockStop — Dock-only filter attached")
         _ = item("Experimental — cursor movement is untouched")
         _ = item("Dock hover events filtered: \(blockedHovers)")
         if let failure { _ = item(failure) }
@@ -147,7 +147,7 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
         _ = item(paused ? "Resume" : "Pause", #selector(togglePause))
         if !AXIsProcessTrusted() { _ = item("Open Accessibility Settings…", #selector(openPermissions)) }
         menu.addItem(.separator())
-        _ = item("Quit DockStay", #selector(quit))
+        _ = item("Quit DockStop", #selector(quit))
     }
 
     @objc private func chooseDisplay(_ sender: NSMenuItem) {
@@ -168,6 +168,6 @@ final class DockStay: NSObject, NSApplicationDelegate, NSMenuDelegate {
 }
 
 let app = NSApplication.shared
-let delegate = DockStay()
+let delegate = DockStop()
 app.delegate = delegate
 app.run()
