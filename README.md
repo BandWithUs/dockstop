@@ -7,7 +7,7 @@ The [DockStay v0.2 baseline](baseline/v0.2/) archives the original handoff sourc
 ## Setup and diagnostics
 
 1. Open DockStop. On first launch, **Settings & Diagnostics** shows the installed bundle ID, version, build and path, so you can authorize the right copy in **Privacy & Security → Accessibility** (also called **Device Control and Data Access** on some systems). DockStop never grants permission or resets entries for you. If authorization looks stale, verify the path, remove only the stale entry, re-add this copy and relaunch.
-2. Set the Dock’s **Position on screen** to **Bottom** in Desktop & Dock settings. Left and right are unsupported. DockStop attaches only a mouse-move filter for the Dock process and never changes pointer movement.
+2. Set the Dock’s **Position on screen** to **Bottom** in Desktop & Dock settings. Left and right are unsupported. DockStop uses `CGEvent.tapCreateForPid` for `.mouseMoved` events only, targeting `com.apple.dock`; it never changes pointer movement.
 3. Choose a display or follow the main display. Mirrored screens share a selection; duplicate display names are numbered. If a saved display is disconnected, DockStop temporarily uses the main display and restores the saved choice when it returns.
 4. When the status says **Dock-only filter attached**, move the pointer to an exposed bottom edge of a different display with the menu closed. The live filtered counter should rise. Hold Option to bypass or choose **Pause** to detach. The counter does not prove relocation was prevented; check the Dock itself.
 
@@ -21,4 +21,13 @@ Relaunching the same edition brings its existing settings window forward. Only o
 - On macOS with Xcode 15 or newer, run `scripts/build-dev.sh`. It runs XCTest and produces the locally ad-hoc signed `build/DockStopDev.app` under the `app.dockstop.dev` identity. This is a development build, not an upgrade to v0.2.
 - The [App Sandbox probe](docs/appstore-feasibility.md) tests the Dock-only filtering operation separately from the development app. Actual sandbox and hardware results are pending.
 
-See the [project status](docs/STATUS.md), [backlog](docs/BACKLOG.md), and [test evidence and physical Mac acceptance checklist](docs/testing.md).
+See the [source build and release guide](docs/BUILDING.md), [compatibility
+matrix](docs/COMPATIBILITY-MATRIX.md), [test evidence](docs/testing.md), and
+[physical Mac acceptance checklist](docs/ACCEPTANCE-CHECKLIST.md). The
+[Homebrew tap](packaging/homebrew-tap/) and community release are scaffolds;
+no package is published by this work.
+
+See [support](SUPPORT.md), [privacy](PRIVACY.md), [contributing](CONTRIBUTING.md),
+and the [changelog](CHANGELOG.md). The [MIT license text](LICENSE) is provisional
+pending maintainer confirmation. See also the [project status](docs/STATUS.md)
+and [backlog](docs/BACKLOG.md).

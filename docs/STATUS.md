@@ -10,6 +10,10 @@
 
 ## Compatibility evidence
 
+See the [compatibility matrix](COMPATIBILITY-MATRIX.md) for the current
+build and runtime evidence and the
+[acceptance checklist](ACCEPTANCE-CHECKLIST.md) for outstanding hardware tests.
+
 | Configuration | Status |
 | --- | --- |
 | Linux x86_64, Swift 6.4.4 | Pure tests only, debug and release |

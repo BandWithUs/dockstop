@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a reproducible DockStop problem
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Do not include credentials, usernames in paths, display serial numbers,
+        or other personal data. Use a dedicated test installation and keep the
+        DockStop menu closed during live hover trials.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: macOS version and build, Mac model and architecture, DockStop version/build and edition or bundle ID, install channel.
+    validations:
+      required: true
+  - type: textarea
+    id: displays
+    attributes:
+      label: Displays and Dock settings
+      description: >
+        Number of displays, layout, main and selected display, scale, mirroring,
+        separate Spaces, Dock position, and auto-hide.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and results
+      description: >
+        List steps, expected and actual behavior, whether the menu was closed,
+        and what happens with the filter paused versus active.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: Share attachment and permission status, filtered count changes, and any relevant sleep, display, or login transitions.

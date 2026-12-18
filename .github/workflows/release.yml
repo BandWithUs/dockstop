@@ -1,0 +1,141 @@
+name: DockStop community release draft
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: dockstop-community-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.ref_type == 'tag' && github.ref_protected && startsWith(github.ref_name, 'v')
+    runs-on: macos-15
+    permissions:
+      contents: read
+    # Maintainer setup required: reviewers, protected release tags, and the
+    # signing/notary placeholders documented in docs/BUILDING.md.
+    environment: community-release
+    outputs:
+      archive: ${{ steps.version.outputs.archive }}
+    steps:
+      - name: Validate tag and runner
+        id: version
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::Use a stable release tag in vMAJOR.MINOR.PATCH format."
+            exit 1
+          fi
+          if [[ "$(uname -m)" != arm64 ]]; then
+            echo "::error::The community cask currently expects an arm64 build."
+            exit 1
+          fi
+          version="${GITHUB_REF_NAME#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "archive=DockStop-$version-arm64.zip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Test and build from source
+        run: |
+          swift test -c release
+          scripts/build-dev.sh
+
+      - name: Sign, notarize, and staple
+        shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          ARCHIVE: ${{ steps.version.outputs.archive }}
+          SIGNING_IDENTITY: ${{ vars.DEVELOPER_ID_APPLICATION_IDENTITY }}
+          CERTIFICATE_BASE64: ${{ secrets.DEVELOPER_ID_CERTIFICATE_BASE64 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.NOTARY_APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.NOTARY_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+        run: |
+          : "${SIGNING_IDENTITY:?Set DEVELOPER_ID_APPLICATION_IDENTITY in community-release}"
+          : "${CERTIFICATE_BASE64:?Set DEVELOPER_ID_CERTIFICATE_BASE64 in community-release}"
+          : "${CERTIFICATE_PASSWORD:?Set DEVELOPER_ID_CERTIFICATE_PASSWORD in community-release}"
+          : "${APPLE_ID:?Set NOTARY_APPLE_ID in community-release}"
+          : "${APPLE_PASSWORD:?Set NOTARY_APP_SPECIFIC_PASSWORD in community-release}"
+          : "${APPLE_TEAM_ID:?Set APPLE_TEAM_ID in community-release}"
+
+          umask 077
+          signing_dir="$(mktemp -d "$RUNNER_TEMP/dockstop-signing.XXXXXX")"
+          keychain="$signing_dir/signing.keychain-db"
+          trap 'security delete-keychain "$keychain" >/dev/null 2>&1 || true; rm -rf "$signing_dir"' EXIT
+          certificate="$signing_dir/developer-id.p12"
+          printf '%s' "$CERTIFICATE_BASE64" | base64 -D > "$certificate"
+          keychain_password="$(openssl rand -hex 32)"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          security import "$certificate" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm -f "$certificate"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain" >/dev/null
+
+          app="$RUNNER_TEMP/DockStop.app"
+          bundle_id=app.dockstop.community
+          mv build/DockStopDev.app "$app"
+          plist="$app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleName DockStop' "$plist"
+          /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName DockStop' "$plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleIdentifier $bundle_id" "$plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$plist"
+          codesign --force --sign "$SIGNING_IDENTITY" --keychain "$keychain" \
+            --identifier "$bundle_id" --options runtime --timestamp "$app"
+          codesign --verify --strict --verbose=2 "$app"
+
+          # Notarize a transport ZIP, then ship a new ZIP containing the stapled app.
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$signing_dir/submission.zip"
+          xcrun notarytool submit "$signing_dir/submission.zip" --wait \
+            --apple-id "$APPLE_ID" --password "$APPLE_PASSWORD" --team-id "$APPLE_TEAM_ID"
+          xcrun stapler staple "$app"
+          xcrun stapler validate "$app"
+          codesign --verify --strict --verbose=2 "$app"
+          mkdir -p "$RUNNER_TEMP/release"
+          cd "$RUNNER_TEMP/release"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$ARCHIVE"
+          shasum -a 256 "$ARCHIVE" > SHA256SUMS
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: community-release
+          path: ${{ runner.temp }}/release/
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: community-release
+
+      - name: Verify checksum
+        shell: bash
+        env:
+          ARCHIVE: ${{ needs.package.outputs.archive }}
+        run: |
+          test -f "$ARCHIVE"
+          sha256sum --check --strict SHA256SUMS
+
+      - name: Create draft with generated release notes
+        shell: bash
+        env:
+          ARCHIVE: ${{ needs.package.outputs.archive }}
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE" SHA256SUMS \
+            --draft --verify-tag --generate-notes --title "DockStop ${GITHUB_REF_NAME#v}"
