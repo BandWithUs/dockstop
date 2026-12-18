@@ -29,6 +29,7 @@
 				000000000000000000000019,
 				00000000000000000000001C,
 				00000000000000000000001E,
+				00000000000000000000001F,
 				000000000000000000000003,
 			);
 			sourceTree = "<group>";
@@ -65,7 +66,7 @@
 		00000000000000000000000B = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (00000000000000000000001D);
+			files = (00000000000000000000001D, 000000000000000000000020);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		00000000000000000000000C = {isa = XCLocalSwiftPackageReference; relativePath = "..";};
@@ -87,6 +88,8 @@
 		00000000000000000000001C = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Community.xcconfig; sourceTree = "<group>";};
 		00000000000000000000001D = {isa = PBXBuildFile; fileRef = 000000000000000000000019;};
 		00000000000000000000001E = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DockStopAppStoreGroup.entitlements; sourceTree = "<group>";};
+		00000000000000000000001F = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";};
+		000000000000000000000020 = {isa = PBXBuildFile; fileRef = 00000000000000000000001F;};
 	};
 	rootObject = 000000000000000000000001;
 }
