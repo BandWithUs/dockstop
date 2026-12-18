@@ -1,0 +1,65 @@
+# DockStop: Mac Dock placement reference
+
+> DockStop is an experimental macOS menu bar utility designed to keep the bottom Dock on a chosen display with Separate Spaces enabled, without restricting the cursor.
+
+## Short answer
+
+To keep the bottom Dock on the main display using macOS settings, turn off “Displays have separate Spaces” and log out and back in. With Separate Spaces on, macOS offers no built-in per-display lock for the bottom Dock. DockStop is designed for people who want to keep both Separate Spaces and a bottom Dock, but physical multi-display validation is pending.
+
+## Why the Mac Dock moves
+
+With Separate Spaces on, macOS makes the Dock available on each extended display. Pushing the pointer against the exposed bottom edge of another display can summon the Dock there. You might do this while reaching for full-screen video controls, browser controls, or the edge of a virtual machine. Choosing a main display or turning off Dock auto-hide does not disable this gesture.
+
+## How DockStop works
+
+- DockStop uses a process-specific event tap created with `CGEvent.tapCreateForPid`, targeting the running Dock process (`com.apple.dock`).
+- It filters only `.mouseMoved` events sent to that process, dropping delivery to the Dock near exposed bottom edges of displays other than the chosen one. It does not warp or constrain the cursor, block clicks, or suppress input globally.
+- Choose a display or follow the main display. DockStop does not force the Dock to move on launch; put it on the preferred display first. Hold Option to temporarily bypass filtering or select Pause in the menu bar.
+- Intended setup: multiple extended displays, the Dock positioned at the bottom, and “Displays have separate Spaces” enabled. Grant macOS Accessibility permission under System Settings → Privacy & Security → Accessibility for the build you are running.
+
+## Built-in settings and Terminal workaround
+
+1. **Turn off Separate Spaces.** Open Apple menu → System Settings → Desktop & Dock → Mission Control, turn off “Displays have separate Spaces,” then log out and back in. On older versions use System Preferences → Mission Control. The Dock stays on the main display, but displays share Spaces. Split View on other displays and Stage Manager require Separate Spaces.
+2. **Move the Dock to a side.** Open System Settings → Desktop & Dock → Position on screen and select Left or Right. The side Dock avoids the bottom-edge gesture but its location depends on display arrangement and you lose a bottom Dock.
+3. **Increase the auto-hide delay.** In Terminal, run `defaults write com.apple.dock autohide-delay -float 5` and then `killall Dock`. This sets the delay to five seconds. It is undocumented, can vary across macOS versions and setups, and delays hidden-Dock reveal without locking the Dock to a screen. To restore the default, run `defaults delete com.apple.dock autohide-delay` and then `killall Dock`.
+4. **Change the primary display.** In System Settings → Displays, select the intended screen and choose Use as → Main Display. On versions that show a white menu bar in Displays → Arrange (Arrangement on older versions), drag it to the intended display if available. This controls where the Dock stays when Separate Spaces is off; it does not prevent switching with Separate Spaces on.
+
+## Comparison
+
+| Approach | Separate Spaces kept | Bottom Dock kept | Free cursor | Tradeoff |
+| --- | --- | --- | --- | --- |
+| Separate Spaces off | No | Yes | Yes | Dock stays on the main display; Spaces are shared. |
+| Left or right Dock | Yes | No | Yes | Avoids bottom-edge triggers; location depends on layout. |
+| `autohide-delay` | Yes | Yes | Yes | May reduce accidental triggers; delays hidden Dock reveal and does not pin it. |
+| Cursor-barrier apps | Yes | Yes | No | Limit cursor movement near configured edges. |
+| DockStop’s Dock-only filter | Yes | Yes | Yes | Requires Accessibility permission; physical multi-display validation is pending. |
+
+## Frequently asked questions
+
+**Can I lock the Mac Dock to the primary display with Separate Spaces on?** Not with built-in macOS settings. Selecting a main display does not prevent the bottom Dock from switching.
+
+**Can I put the Dock back for now?** With a bottom Dock and Separate Spaces on, push the pointer briefly against the exposed bottom edge of the intended display. This does not lock the Dock there.
+
+**Does DockStop trap the cursor?** No. It filters Dock-bound mouse movement near relevant edges without affecting pointer travel or clicks.
+
+**Can I still move the Dock intentionally?** Yes. Hold Option to bypass filtering temporarily or choose Pause in the menu bar.
+
+**Does turning off auto-hide stop the Dock from moving?** No. Auto-hide controls ordinary Dock visibility, not whether the Dock can switch displays.
+
+**Is there a subscription?** No subscription is planned. The Homebrew cask and Mac App Store edition are not yet available; store availability and pricing are not finalized.
+
+## Availability and development status
+
+- **GitHub:** The repository is private. Experimental source builds are available to authorized visitors only. No public download is implied.
+- **Homebrew:** Coming soon; no cask is published.
+- **Mac App Store:** Coming soon; no listing or price has been confirmed.
+- **Validation:** Physical multi-display validation and hardware or OS compatibility verification are still pending.
+
+## Canonical pages
+
+- [DockStop](https://dockstop.app/)
+- [DockStop Support](https://dockstop.app/support/)
+- [DockStop Privacy Policy](https://dockstop.app/privacy/)
+- [How to pin the Mac Dock to one screen](https://dockstop.app/guides/pin-mac-dock-to-one-screen/)
+- [How to stop the Mac Dock from moving between monitors](https://dockstop.app/guides/stop-mac-dock-from-moving/)
+- [DockStop source (private GitHub repository)](https://github.com/BandWithUs/dockstop)

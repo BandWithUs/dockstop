@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9f5">
+    <meta name="description" content="Troubleshoot DockStop on macOS and learn what to include when reporting a bug.">
+    <link rel="canonical" href="https://dockstop.app/support/">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary">
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>DockStop Support | DockStop</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "DockStop Support",
+        "url": "https://dockstop.app/support/",
+        "description": "Troubleshoot DockStop on macOS and learn what to include when reporting a bug."
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="DockStop home"><img src="/assets/icon.svg" width="38" height="38" alt="">DockStop</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-cta" href="/#get-dockstop">Get DockStop <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="guide wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">DockStop Support</li>
+        </ol>
+      </nav>
+      <article>
+        <h1>DockStop Support</h1>
+        <section class="guide-answer" aria-labelledby="quick-checks">
+          <h2 id="quick-checks">Start with three checks</h2>
+          <p>Set the Dock’s position to Bottom, enable “Displays have separate Spaces,” and make sure only the copy of DockStop you’re testing is running.</p>
+        </section>
+
+        <h2>Troubleshoot permissions</h2>
+        <p>If Accessibility permission isn’t working, open <strong>Settings &amp; Diagnostics</strong> in DockStop and compare the app path shown there with the copy you approved in System Settings. Don’t reset macOS’s permission database (TCC) or disable system security.</p>
+        <p>The <a href="https://github.com/BandWithUs/dockstop#setup-and-diagnostics">setup and diagnostics guide</a> and <a href="https://github.com/BandWithUs/dockstop/blob/main/docs/COMPATIBILITY-MATRIX.md">compatibility matrix</a> are in the private GitHub repository and require access.</p>
+
+        <h2>Report a reproducible bug</h2>
+        <p>If you have repository access, use the Bug report template in <a href="https://github.com/BandWithUs/dockstop/issues">GitHub Issues</a>. Include:</p>
+        <ul>
+          <li>Your macOS version and build, Mac architecture, and DockStop version, build, and edition.</li>
+          <li>Your display layout and scaling, Dock preferences, and filter attachment status.</li>
+          <li>Whether the behavior changes when you pause and resume DockStop, with the menu closed while testing.</li>
+        </ul>
+        <p>Use the <a href="https://github.com/BandWithUs/dockstop/blob/main/docs/ACCEPTANCE-CHECKLIST.md">physical acceptance checklist</a> for the baseline procedure. Redact personal information from paths and screenshots. For sensitive bugs, ask a maintainer for a private reporting route without sharing the sensitive details in an issue.</p>
+
+        <p class="guide-status"><strong>Current status:</strong> DockStop is in development. Source builds are experimental, physical multi-display validation is pending, and a Mac App Store edition is not yet available. <a href="/#get-dockstop">See availability</a>.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="brand" href="/" aria-label="DockStop home"><img src="/assets/icon.svg" width="30" height="30" alt="">DockStop</a>
+      <p>A little less moving. A little more focus.</p>
+      <nav class="footer-links" aria-label="Site information">
+        <a class="text-link" href="/support/" aria-current="page">Support</a>
+        <a class="text-link" href="/privacy/">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -7,14 +7,16 @@ const siteRoot = fileURLToPath(new URL('../', import.meta.url));
 const root = path.resolve(siteRoot, process.argv[2] || '.');
 const port = Number(process.env.PORT || 3000);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml' };
-const publicFiles = new Set(['index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml']);
+const publicFiles = new Set(['index.html', 'support/index.html', 'privacy/index.html', 'styles.css', 'app.js', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']);
 http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    const filename = path.resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
+    const route = pathname.match(/^\/(guides\/[a-z0-9-]+|support|privacy)\/?$/);
+    const filename = path.resolve(root, `.${route ? `/${route[1]}/index.html` : pathname === '/' ? '/index.html' : pathname}`);
     const relative = path.relative(root, filename);
+    const isGuide = /^guides\/[a-z0-9-]+\/index\.html$/.test(relative.split(path.sep).join('/'));
     const isPublicAsset = relative.startsWith(`assets${path.sep}`) && ['.svg', '.webp', '.jpg', '.ttf', '.txt'].includes(path.extname(relative));
-    if ((!publicFiles.has(relative) && !isPublicAsset) || relative.startsWith('..') || path.isAbsolute(relative) || /(^|\/)\./.test(relative) || !['GET', 'HEAD'].includes(req.method)) {
+    if ((!publicFiles.has(relative) && !isPublicAsset && !isGuide) || relative.startsWith('..') || path.isAbsolute(relative) || /(^|\/)\./.test(relative) || !['GET', 'HEAD'].includes(req.method)) {
       res.writeHead(403).end('Forbidden');
       return;
     }

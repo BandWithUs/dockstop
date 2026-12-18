@@ -1,0 +1,18 @@
+# DockStop
+
+> DockStop is an experimental macOS menu bar utility designed to keep the bottom Dock on a chosen display without turning off Separate Spaces or restricting the cursor.
+
+- With “Displays have separate Spaces” enabled, pushing the pointer against another screen’s bottom edge can move the Dock there. macOS has no per-display lock for the bottom Dock in this configuration.
+- DockStop targets only mouse-move events delivered to the Dock process near the bottom edge of other displays. Hold Option to temporarily bypass it, or pause it from the menu bar.
+- Designed for multiple extended displays, a bottom-positioned Dock, and Separate Spaces enabled. macOS Accessibility permission is required. Physical multi-display validation is pending.
+- The GitHub repository is private; authorized visitors can access the experimental source. Homebrew and Mac App Store distribution are coming soon, not currently available.
+
+## Documentation
+
+- [DockStop homepage](https://dockstop.app/): Product overview, requirements, and current availability.
+- [DockStop Support](https://dockstop.app/support/): Setup checks, permission troubleshooting, and bug reporting.
+- [DockStop Privacy Policy](https://dockstop.app/privacy/): Local processing, Accessibility access, and information shared when seeking support.
+- [How to pin the Mac Dock to one screen](https://dockstop.app/guides/pin-mac-dock-to-one-screen/): macOS settings and Terminal workarounds, with steps and tradeoffs.
+- [How to stop the Mac Dock from moving](https://dockstop.app/guides/stop-mac-dock-from-moving/): Why the Dock jumps between monitors and which fixes preserve your setup.
+- [Full Markdown reference](https://dockstop.app/llms-full.txt): Architecture, workarounds, comparison, FAQ, and development status.
+- [DockStop source on GitHub](https://github.com/BandWithUs/dockstop): Private repository; authorized access required.
