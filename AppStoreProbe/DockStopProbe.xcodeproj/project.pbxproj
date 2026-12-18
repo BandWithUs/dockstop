@@ -1,0 +1,103 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		000000000000000000000001 = {
+			isa = PBXProject;
+			buildConfigurationList = 00000000000000000000000C;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			knownRegions = (en, Base);
+			mainGroup = 000000000000000000000002;
+			packageReferences = (00000000000000000000000A);
+			productRefGroup = 000000000000000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (000000000000000000000004);
+		};
+		000000000000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000005,
+				000000000000000000000014,
+				000000000000000000000003,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000003 = {
+			isa = PBXGroup;
+			children = (000000000000000000000006);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		000000000000000000000004 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 00000000000000000000000D;
+			buildPhases = (000000000000000000000008, 000000000000000000000009);
+			buildRules = ();
+			dependencies = ();
+			name = DockStopProbe;
+			packageProductDependencies = (00000000000000000000000B);
+			productName = DockStopProbe;
+			productReference = 000000000000000000000006;
+			productType = "com.apple.product-type.application";
+		};
+		000000000000000000000005 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>";};
+		000000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = DockStopProbe.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		000000000000000000000007 = {isa = PBXBuildFile; fileRef = 000000000000000000000005;};
+		000000000000000000000008 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000007);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		000000000000000000000009 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (000000000000000000000013);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		00000000000000000000000A = {isa = XCLocalSwiftPackageReference; relativePath = "..";};
+		00000000000000000000000B = {isa = XCSwiftPackageProductDependency; productName = DockStopCore;};
+		00000000000000000000000C = {
+			isa = XCConfigurationList;
+			buildConfigurations = (00000000000000000000000E, 00000000000000000000000F);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000000D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (000000000000000000000010, 000000000000000000000011);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		00000000000000000000000E = {
+			isa = XCBuildConfiguration;
+			buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0;};
+			name = Debug;
+		};
+		00000000000000000000000F = {
+			isa = XCBuildConfiguration;
+			buildSettings = {MACOSX_DEPLOYMENT_TARGET = 13.0; SDKROOT = macosx; SWIFT_VERSION = 5.0;};
+			name = Release;
+		};
+		000000000000000000000010 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000012;
+			buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-Onone";};
+			name = Debug;
+		};
+		000000000000000000000011 = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 000000000000000000000012;
+			buildSettings = {SWIFT_OPTIMIZATION_LEVEL = "-O";};
+			name = Release;
+		};
+		000000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Probe.xcconfig; sourceTree = "<group>";};
+		000000000000000000000013 = {isa = PBXBuildFile; productRef = 00000000000000000000000B;};
+		000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DockStopProbe.entitlements; sourceTree = "<group>";};
+	};
+	rootObject = 000000000000000000000001;
+}

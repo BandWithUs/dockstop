@@ -1,0 +1,32 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    container: swift:6.0.3-jammy
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: swift test
+      - run: swift test -c release
+
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: swift test -c release
+      - name: Run debug tests and build development app
+        run: scripts/build-dev.sh
+      - name: Build App Sandbox probe (compile only)
+        run: >-
+          xcodebuild -project AppStoreProbe/DockStopProbe.xcodeproj
+          -scheme DockStopProbe -configuration Release -derivedDataPath build/probe-ci
+          CODE_SIGNING_ALLOWED=NO build
