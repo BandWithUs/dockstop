@@ -12,6 +12,8 @@ cask "dockstop" do
 
   app "DockStop.app"
 
+  uninstall quit: "app.dockstop.community"
+
   caveats <<~EOS
     Open DockStop and grant the installed copy Accessibility access in System
     Settings to enable Dock hover filtering. Login launch is opt-in in DockStop.
