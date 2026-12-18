@@ -137,5 +137,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          if lookup="$(gh release view "$GITHUB_REF_NAME" 2>&1)"; then
+            echo "::error::A release already exists for $GITHUB_REF_NAME; review the existing release."
+            exit 1
+          elif [[ "$lookup" != "release not found" ]]; then
+            echo "::error::Could not check for an existing release; refusing to create a draft."
+            printf '%s\n' "$lookup" >&2
+            exit 1
+          fi
           gh release create "$GITHUB_REF_NAME" "$ARCHIVE" SHA256SUMS \
             --draft --verify-tag --generate-notes --title "DockStop ${GITHUB_REF_NAME#v}"
