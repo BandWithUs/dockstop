@@ -6,7 +6,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const origin = 'https://dockstop.app';
 const read = (file) => readFile(path.join(root, file), 'utf8');
 const directories = await readdir(path.join(root, 'guides'), { withFileTypes: true });
-const routes = ['/', ...directories.filter((entry) => entry.isDirectory()).map((entry) => '/guides/' + entry.name + '/')];
+const informationRoutes = ['/support/', '/privacy/'];
+const routes = ['/', ...informationRoutes, ...directories.filter((entry) => entry.isDirectory()).map((entry) => '/guides/' + entry.name + '/')];
 const pages = new Map(await Promise.all(routes.map(async (route) => {
   const html = await read(route.slice(1) + 'index.html');
   const ids = new Set([...html.matchAll(/\sid\s*=\s*(["'])(.*?)\1/g)].map(([, , id]) => id));
@@ -57,6 +58,11 @@ async function checkReference(route, reference) {
   checked++;
 }
 for (const [route, { html }] of pages) {
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)?.[1] ?? '';
+  const footerLinks = new Set([...footer.matchAll(/\shref\s*=\s*(["'])(.*?)\1/g)].map(([, , href]) => href));
+  for (const href of informationRoutes) {
+    if (!footerLinks.has(href)) throw new Error(route + ': Missing footer link to ' + href);
+  }
   const links = [...html.matchAll(/<link\b[^>]*>/gi)].map(([tag]) =>
     Object.fromEntries([...tag.matchAll(/\s([\w-]+)\s*=\s*(["'])(.*?)\2/g)].map(([, key, , value]) => [key, value])),
   );

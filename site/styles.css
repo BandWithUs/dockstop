@@ -14,7 +14,7 @@
 @media(max-width:370px){.wrap{width:calc(100% - 32px)}.hero h1{font-size:58px}.nav-github{display:none}.workspace-scene{height:255px}.laptop-device{top:140px}.dock-callout{bottom:8px;font-size:5.5px}.display-picker button{font-size:8px}.get-heading h2{font-size:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.button:hover{transform:none}}
 .nav-guides{color:#5e665e}.nav-guides:hover{color:var(--orange)}
-.footer-guides{display:flex;flex-wrap:wrap;gap:8px 20px}
+.footer-guides,.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px}
 .guide{max-width:780px;padding-block:22px 76px}
 .breadcrumbs ol{display:flex;flex-wrap:wrap;gap:4px 10px;list-style:none;margin:0;padding:0;color:var(--muted);font-size:13px}
 .breadcrumbs li+li::before{content:"/";margin-right:10px;color:var(--muted)}

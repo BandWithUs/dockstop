@@ -58,6 +58,8 @@ With Separate Spaces on, macOS makes the Dock available on each extended display
 ## Canonical pages
 
 - [DockStop](https://dockstop.app/)
+- [DockStop Support](https://dockstop.app/support/)
+- [DockStop Privacy Policy](https://dockstop.app/privacy/)
 - [How to pin the Mac Dock to one screen](https://dockstop.app/guides/pin-mac-dock-to-one-screen/)
 - [How to stop the Mac Dock from moving between monitors](https://dockstop.app/guides/stop-mac-dock-from-moving/)
 - [DockStop source (private GitHub repository)](https://github.com/BandWithUs/dockstop)
