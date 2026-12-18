@@ -8,22 +8,116 @@ Apple requires App Sandbox for Mac App Store apps. Apple DTS [notes that sandbox
 
 On explicit **Attach to Dock**, the probe snapshots the display geometry and allows the main display. It installs a `.defaultTap` with `CGEvent.tapCreateForPid` on the current `com.apple.dock` PID, subscribes only to `.mouseMoved`, and returns `nil` when the shared rule matches. It does not use AX or event-access preflight results to gate the attempt. Reopen the menu to see the tap creation result, attempted and current Dock PIDs, current enablement, `AXIsProcessTrusted`, `CGPreflightPostEventAccess`, `CGPreflightListenEventAccess`, mouse-move callbacks and suppressed-event counts. No input content or coordinates are retained or logged. The probe deliberately does not request permission, reattach automatically or recover a disabled tap; attach again after a Dock restart or display layout change.
 
-## Run on a physical Mac
+## Observed on the macOS VM — 2026-12-18
+
+Ran `scripts/build-appstore-probe.sh --timed` and then `scripts/build-appstore-probe.sh --control` in the same logged-in desktop session, with no TCC or System Settings changes. Both builds succeeded and passed `codesign --verify --strict --verbose=2`. Both were ad-hoc signed: the sandboxed app used only the entitlement below, and the control used the same source with a separate test bundle ID and no entitlements.
+
+```text
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Darwin ip-172-16-255-2.us-west-2.compute.internal 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:16:43 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_VMAPPLE arm64
+Xcode 26.6
+Build version 17F113
+```
+
+Sandboxed app, `codesign -d --entitlements -`:
+
+```text
+Executable=/Users/devin/repos/dockstay/build/appstore-probe/run.ioyGbl/Build/Products/Release/DockStopProbe.app/Contents/MacOS/DockStopProbe
+[Dict]
+	[Key] com.apple.security.app-sandbox
+	[Value]
+		[Bool] true
+```
+
+The same command for the control returned only:
+
+```text
+Executable=/Users/devin/repos/dockstay/build/appstore-probe/run.8Yfh01/Build/Products/Release/DockStopProbe.app/Contents/MacOS/DockStopProbe
+```
+
+| Observation | Sandboxed (PID 6333) | Unsandboxed control (PID 8380) |
+| --- | --- | --- |
+| Dock PID targeted | 682 | 682 |
+| AX trusted / preflight post / preflight listen | `false / false / false` | `false / false / false` |
+| `tapCreateForPid` | Returned `nil` | Returned `nil` |
+| `tapEnable(true)` / `tapIsEnabled` | Not attempted / n/a | Not attempted / n/a |
+| Mouse-move callbacks / suppressed after 20 seconds | `0 / 0` | `0 / 0` |
+
+<details>
+<summary>Raw sandboxed probe output</summary>
+
+```text
+[mode=timed window=20s]
+Probe PID: 6333
+Dock PID: 682; last attempted PID: none
+tapCreateForPid: Not attempted
+tapIsEnabled immediately after tapEnable(true): Not attempted
+tapIsEnabled: n/a
+AXIsProcessTrusted: false
+CGPreflightPostEventAccess: false
+CGPreflightListenEventAccess: false
+Mouse-move callbacks: 0; suppressed: 0
+Tap disabled by timeout: false; by user input: false
+[before tap creation]
+Probe PID: 6333
+Dock PID: 682; last attempted PID: none
+tapCreateForPid: Not attempted
+tapIsEnabled immediately after tapEnable(true): Not attempted
+tapIsEnabled: n/a
+AXIsProcessTrusted: false
+CGPreflightPostEventAccess: false
+CGPreflightListenEventAccess: false
+Mouse-move callbacks: 0; suppressed: 0
+Tap disabled by timeout: false; by user input: false
+[attach result]
+Probe PID: 6333
+Dock PID: 682; last attempted PID: 682
+tapCreateForPid: Returned nil
+tapIsEnabled immediately after tapEnable(true): Not attempted
+tapIsEnabled: n/a
+AXIsProcessTrusted: false
+CGPreflightPostEventAccess: false
+CGPreflightListenEventAccess: false
+Mouse-move callbacks: 0; suppressed: 0
+Tap disabled by timeout: false; by user input: false
+[end of timed window]
+Probe PID: 6333
+Dock PID: 682; last attempted PID: 682
+tapCreateForPid: Returned nil
+tapIsEnabled immediately after tapEnable(true): Not attempted
+tapIsEnabled: n/a
+AXIsProcessTrusted: false
+CGPreflightPostEventAccess: false
+CGPreflightListenEventAccess: false
+Mouse-move callbacks: 0; suppressed: 0
+Tap disabled by timeout: false; by user input: false
+```
+
+</details>
+
+Neither probe emitted stderr. `tapCreateForPid` returned no separate error value. The immediate sandbox log capture contained only the header. The later control log capture picked up this **delayed report about the sandboxed PID**, with incident time `2026-12-18 09:46:30.966 PST`; the report also printed `Failed to symbolicate: NULL symbolicator`:
+
+```text
+2026-12-18 09:48:27.232 E  sandboxd[149:5deb] [com.apple.sandbox.reporting:violation] Sandbox: DockStopProbe(6333) deny(1) mach-lookup com.apple.universalaccessAuthWarn
+```
+
+The capture also listed `siriknowledged(703) deny(1) file-read-data` against the control app bundle (and four duplicate reports), not a denial against control PID 8380. Both builds reported nonfatal AppIntents metadata and traditional headermap warnings.
+
+**Interpretation:** Neither probe could create the active tap in this session. Synthetic movement was not attempted because there was no tap to receive callbacks. The denied Mach lookup shows the sandbox was active, but does not establish why the creation call returned `nil`; the unsandboxed control also returned `nil` with all three permission checks false. Results with permission granted, real display behavior, and App Review remain unverified.
+
+## Physical multi-display validation (Steve) — PENDING
 
 1. Use a test Mac with at least two extended displays. Leave separate Spaces enabled and put the Dock on the bottom. Quit other DockStop copies without replacing or re-signing the installed v0.2. Reproduce relocation to a non-main display with no filter running.
-2. Build and inspect the **signed** probe from the repository root using Xcode 15 or newer:
+2. Build, sign, inspect and launch the **sandboxed** probe from the repository root using Xcode 15 or newer:
 
    ```sh
-   xcodebuild -project AppStoreProbe/DockStopProbe.xcodeproj -scheme DockStopProbe \
-     -configuration Release -derivedDataPath build/probe build
-   probe=build/probe/Build/Products/Release/DockStopProbe.app
-   codesign --verify --strict --verbose=2 "$probe"
-   codesign -d --entitlements :- "$probe"
-   open "$probe"
+   scripts/build-appstore-probe.sh --manual
    ```
 
-   The project is configured for local ad-hoc signing. Confirm the signed entitlement is exactly App Sandbox before using the app as evidence. The CI build disables signing and is compile-only; do not use its output for the sandbox experiment.
-3. With the probe detached, move the Dock to the main display and collect the initial diagnostics. Select **Attach to Dock**, inspect the result, then close the menu. Repeat the relocation attempt at an exposed edge with Option released. Check that the cursor reaches the edge and moves freely between displays. Reopen the menu to read diagnostics. Use detach and Option bypass as controls, returning the Dock to the main display between attempts.
-4. Record the OS build, architecture, display arrangement, signed entitlements, signing method, permission state and category as shown by macOS, PIDs, tap creation and enablement, before/after counters, whether relocation was blocked and whether pointer movement stayed free. A successful tap with rising suppression counts but continued relocation does **not** pass. Note exact errors or `nil` if no error is returned. If a permitted Settings test is needed, use only the isolated probe identity on an authorized test machine. Do not reset TCC or disable sandboxing or other protections.
+   Confirm `entitlements.log` shows only App Sandbox. The CI build is unsigned and compile-only. Use `--timed` for an automatic attach and a 20-second callback count, or `--control` for a separate unsandboxed timed run after quitting the sandboxed copy.
+3. With the probe detached, return the Dock to the main display and open the menu to record the initial diagnostics. Select **Attach to Dock (allow main display)**. With the menu closed and Option released, hover at the exposed **bottom edge of the secondary display** as in the baseline. Check that the cursor reaches the edge and crosses displays freely. Reopen the menu for the after-counters. Repeat with Option held and with the probe detached as controls, returning the Dock to the main display each time.
+4. Quit the probe and share the logs from the printed run directory. Include hardware, display arrangement and scaling, Dock position/auto-hide, separate Spaces, and the actual Accessibility and Input Monitoring settings for the test identity. Record whether relocation was prevented and pointer motion remained free; a rising suppression count with continued relocation does **not** pass. Preserve exact errors (or `nil`) and any delayed denials from `log show --last 10m --style compact --info --predicate 'subsystem BEGINSWITH "com.apple.sandbox" AND eventMessage CONTAINS[c] "DockStopProbe"'`. If authorized, retest permissions via System Settings for the isolated test identity only; never edit/reset TCC or disable protections.
 
 If the unsigned CI build passes, only compilation is established. If a signed sandbox probe works locally, App Review remains unverified. If it fails, record the exact stage and compare with the known unsandboxed control on the same Mac before attributing it to App Sandbox. If still unclear, prepare the probe and this question for Apple DTS: **Can a sandboxed Mac App Store app use a process-scoped, active Core Graphics mouse-move tap on Dock, and if so what public permission flow is supported?** No private entitlements, global taps or unsandboxed helpers are proposed.
