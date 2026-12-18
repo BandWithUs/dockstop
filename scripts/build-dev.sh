@@ -15,10 +15,10 @@ app=build/DockStopDev.app
 core=build/dev-core
 mkdir -p "$app/Contents/MacOS" "$core"
 xcrun swiftc -target "$target" -O -parse-as-library -emit-library -static -emit-module -module-name DockStopCore \
-    -emit-module-path "$core/DockStopCore.swiftmodule" Sources/DockStopCore/DisplayFilter.swift \
+    -emit-module-path "$core/DockStopCore.swiftmodule" Sources/DockStopCore/*.swift \
     -o "$core/libDockStopCore.a"
-xcrun swiftc -target "$target" -O -I "$core" -L "$core" -lDockStopCore App/main.swift \
-    -o "$app/Contents/MacOS/DockStop" -framework AppKit -framework ApplicationServices
+xcrun swiftc -target "$target" -O -I "$core" -L "$core" -lDockStopCore App/*.swift \
+    -o "$app/Contents/MacOS/DockStop" -framework AppKit -framework ApplicationServices -framework ServiceManagement
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

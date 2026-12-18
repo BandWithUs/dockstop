@@ -1,6 +1,6 @@
 # Testing DockStop
 
-Run `swift test` and `swift test -c release` from the repository root. Tests use XCTest, not the prototype's `assert` calls, and exercise the pure geometry and saved-display resolution without AppKit.
+Run `swift test` and `swift test -c release` from the repository root. Tests use XCTest, not the prototype's `assert` calls. They exercise geometry, mirrored and saved display resolution, instance conflicts and duplicate relaunch, orientation, permission wording, health classification and bounded retry without AppKit.
 
 ## Failure check
 
@@ -20,5 +20,7 @@ Use a physical Mac, a bottom-positioned Dock and extended displays, with “Disp
 - With the filter off, reproduce relocation to another display by hovering at its bottom edge. With the filter on, start on the chosen screen, repeat the same movement and confirm both prevention and a rising counter. A rising counter without prevention is not a pass.
 - Confirm the pointer still reaches the physical edge and crosses displays normally, including unguarded segments with a display below. Check ordinary clicks, drags, scrolling and other apps' hover behavior. Confirm holding Option allows relocation and releasing it restores prevention.
 - Exercise absent/denied, granted, revoked and stale authorization, then re-grant and relaunch. Use a dedicated test identity; do not reset system permissions. Compare displayed attachment and enablement to actual filtering.
-- Check duplicate launches and cross-edition coexistence; verify Dock restart, sleep/wake, display disconnect/reconnect (including the saved display disappearing and returning), Retina/scaling, negative origins, stacked and mirrored setups, auto-hide and full-screen Spaces.
+- Relaunch the same edition with its settings window closed: it should reveal the original window without leaving a second instance. Start a different edition: only the original may report attached. With legacy DockStay already running, verify the new build refuses attachment. Quit the legacy app before testing the filter.
+- With a filter attached, verify restart of the Dock, sleep/wake, display disconnect/reconnect (including the saved display disappearing and returning), Retina/scaling, negative origins, stacked and mirrored setups, auto-hide and full-screen Spaces. Verify left and right each detach the tap and that returning to Bottom resumes filtering.
+- Verify Quit removes the menu item and filter, then test opt-in login registration and removal in System Settings on a dedicated test install.
 - Retest each packaged channel and a controlled update: preferences, permission identity and single-filter behavior must hold. Verify no cursor modification, global tap, content logging or network activity.
