@@ -6,7 +6,7 @@ API keys, backend, analytics, or third-party runtime requests.
 ```sh
 cd site
 npm run dev       # http://localhost:3000 (PORT may override)
-npm run check     # JavaScript syntax checks
+npm run check     # JavaScript syntax, site links, and discovery metadata
 npm run build     # static output in dist/
 npm run preview   # serve the production output on port 3000
 ```

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9f5">
+    <meta name="description" content="Why your Mac Dock jumps to the second screen, and how five fixes compare if you want to keep Separate Spaces, a bottom Dock, or a freely moving pointer.">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="DockStop">
+    <meta property="og:title" content="How to stop the Mac Dock from moving between monitors">
+    <meta property="og:description" content="Why your Mac Dock jumps to the second screen, and how five fixes compare if you want to keep Separate Spaces, a bottom Dock, or a freely moving pointer.">
+    <meta property="og:url" content="https://dockstop.app/guides/stop-mac-dock-from-moving/">
+    <meta property="og:image" content="https://dockstop.app/assets/social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://dockstop.app/guides/stop-mac-dock-from-moving/">
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-friendly site summary">
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/styles.css">
+    <title>How to stop the Mac Dock from moving between monitors | DockStop</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "How to stop the Mac Dock from moving between monitors",
+            "description": "Why your Mac Dock jumps to the second screen, and how five fixes compare if you want to keep Separate Spaces, a bottom Dock, or a freely moving pointer.",
+            "mainEntityOfPage": "https://dockstop.app/guides/stop-mac-dock-from-moving/",
+            "author": {
+              "@type": "Organization",
+              "name": "DockStop",
+              "url": "https://dockstop.app/"
+            },
+            "image": "https://dockstop.app/assets/social.jpg"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://dockstop.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://dockstop.app/#guides"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Stop Mac Dock from moving",
+                "item": "https://dockstop.app/guides/stop-mac-dock-from-moving/"
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why does my Dock jump to the second screen when I watch video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Reaching for full-screen playback controls can push the pointer against the exposed bottom edge of the second screen. With Separate Spaces enabled, macOS can interpret that as a request to show the Dock there."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does turning off Dock auto-hide stop it switching monitors?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Auto-hide controls whether the Dock is normally visible. A bottom Dock can still move between displays with Separate Spaces enabled."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I move the Dock back for now?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "With the Dock at the bottom and Separate Spaces on, move the pointer to the exposed bottom edge of the intended display and push against it briefly. This brings the Dock back but doesn’t stop it from switching again."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="DockStop home"><img src="/assets/icon.svg" width="38" height="38" alt="">DockStop</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-cta" href="/#get-dockstop">Get DockStop <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main" class="guide wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#guides">Guides</a></li>
+          <li aria-current="page">Stop Mac Dock from moving</li>
+        </ol>
+      </nav>
+      <article>
+        <h1>How to stop the Mac Dock from moving between monitors</h1>
+        <section class="guide-answer" aria-labelledby="short-answer">
+          <h2 id="short-answer">Short answer</h2>
+          <p>To stop the Mac Dock from switching monitors with built-in settings, turn off “Displays have separate Spaces” and log out and back in. If you need separate desktops or full-screen apps across displays, moving the Dock to a side can avoid bottom-edge triggers. DockStop is designed for people who want to keep both Separate Spaces and a bottom Dock.</p>
+        </section>
+
+        <h2>Why the Dock jumps to your other monitor</h2>
+        <p>With Separate Spaces enabled, pushing the pointer against the exposed bottom edge of another screen can tell macOS to show the Dock there. It’s easy to do when reaching for full-screen video controls, the bottom of a browser window, or the edge of a virtual machine (VM). Clicking a different screen isn’t the same as triggering the Dock at its edge.</p>
+
+        <h2>Compare ways to stop accidental Dock switching</h2>
+        <div class="guide-table" tabindex="0" role="region" aria-label="Dock switching comparison">
+          <table>
+            <caption class="sr-only">Which options keep your current desktop setup?</caption>
+            <thead><tr><th scope="col">Approach</th><th scope="col">Separate Spaces kept</th><th scope="col">Bottom Dock kept</th><th scope="col">Free cursor</th><th scope="col">Tradeoff</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Separate Spaces off</th><td>No</td><td>Yes</td><td>Yes</td><td>Dock stays on the main display; Spaces are shared.</td></tr>
+              <tr><th scope="row">Left or right Dock</th><td>Yes</td><td>No</td><td>Yes</td><td>Avoids bottom-edge triggers; depends on screen layout.</td></tr>
+              <tr><th scope="row"><code>autohide-delay</code> in Terminal</th><td>Yes</td><td>Yes</td><td>Yes</td><td>May reduce accidental triggers; slows hidden Dock reveal and does not pin it.</td></tr>
+              <tr><th scope="row">Cursor-barrier apps</th><td>Yes</td><td>Yes</td><td>No</td><td>Limit pointer movement near configured edges instead of filtering the Dock.</td></tr>
+              <tr><th scope="row">DockStop’s Dock-only event filter</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Requires Accessibility permission; physical multi-display validation is pending.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What DockStop changes (and what it leaves alone)</h2>
+        <p>DockStop uses <code>CGEvent.tapCreateForPid</code> to filter only <code>.mouseMoved</code> events sent to <code>com.apple.dock</code> near the bottom edge of other displays. It doesn’t block clicks, move or trap the cursor, or suppress input globally. It’s designed for a bottom-positioned Dock with Separate Spaces enabled. Hold Option to temporarily bypass filtering, or pause from the menu bar.</p>
+        <p class="guide-status"><strong>Availability:</strong> DockStop is experimental and requires macOS Accessibility permission. Physical multi-display validation is still pending. The <a href="https://github.com/BandWithUs/dockstop">GitHub repository</a> is private and requires authorized access. Homebrew and the Mac App Store are coming soon.</p>
+
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details><summary>Why does my Dock jump to the second screen when I watch video?<span aria-hidden="true">+</span></summary><p>Reaching for full-screen playback controls can push the pointer against the exposed bottom edge of the second screen. With Separate Spaces enabled, macOS can interpret that as a request to show the Dock there.</p></details>
+          <details><summary>Does turning off Dock auto-hide stop it switching monitors?<span aria-hidden="true">+</span></summary><p>No. Auto-hide controls whether the Dock is normally visible. A bottom Dock can still move between displays with Separate Spaces enabled.</p></details>
+          <details><summary>How do I move the Dock back for now?<span aria-hidden="true">+</span></summary><p>With the Dock at the bottom and Separate Spaces on, move the pointer to the exposed bottom edge of the intended display and push against it briefly. This brings the Dock back but doesn’t stop it from switching again.</p></details>
+        </div>
+
+        <p class="guide-next">Read next: <a href="/guides/pin-mac-dock-to-one-screen/">Step-by-step: Pin the Mac Dock to one screen</a>.</p>
+        <a class="button button-dark" href="/#get-dockstop">See DockStop’s availability <span aria-hidden="true">↗</span></a>
+      </article>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="brand" href="/" aria-label="DockStop home"><img src="/assets/icon.svg" width="30" height="30" alt="">DockStop</a>
+      <p>A little less moving. A little more focus.</p>
+      <a class="text-link" href="/#guides">All DockStop guides</a>
+    </footer>
+  </body>
+</html>
