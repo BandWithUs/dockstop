@@ -12,8 +12,8 @@ edition and the paid App Store edition are intended to have the same features.
 | Keywords | dock,multi monitor,external display,dual screen,menu bar,workspace,bottom edge |
 | Pricing | **$4.99 USD upfront**; select the $4.99 price point with the United States as the base storefront. No in-app purchases or subscriptions. |
 | Marketing URL (optional) | https://dockstop.app/ |
-| Support URL | TODO: publish and verify a public support page on `dockstop.app`. |
-| Privacy Policy URL | TODO: publish and verify a public privacy policy on `dockstop.app`. |
+| Support URL | https://dockstop.app/support/ |
+| Privacy Policy URL | https://dockstop.app/privacy/ |
 | App Privacy | Data Not Collected; confirm against the final binary and [privacy policy](../PRIVACY.md). |
 
 ## Description
@@ -74,7 +74,7 @@ with Option held and with the filter paused as controls.
 - [ ] Package a final macOS app icon before validation. Capture review-ready
   macOS screenshots of the actual menu bar and Settings & Diagnostics on a
   supported display setup, without exposing paths or other personal data.
-- [ ] Publish the support and privacy pages; verify both URLs externally.
+- [ ] Reverify the public support and privacy URLs before submission.
   Fill the app privacy and age-rating forms, review contact details, and
   required contracts, banking and tax setup for paid apps.
 - [ ] Set the US base price to $4.99 and review storefront availability.
