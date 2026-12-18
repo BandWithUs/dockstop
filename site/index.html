@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f9f5">
+    <meta name="description" content="Give your Dock a home. DockStop is a tiny, open-source macOS menu bar utility designed to keep the Dock on your chosen display without restricting your cursor.">
+    <meta property="og:title" content="DockStop — Give your Dock a home.">
+    <meta property="og:description" content="A little utility for your many-screen life. Your chosen display. A freely moving cursor. One less distraction.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dockstop.app/">
+    <meta property="og:image" content="https://dockstop.app/assets/social.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://dockstop.app/">
+    <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="/assets/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+    <title>DockStop — Give your Dock a home.</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.4 11.4 0 0 0-3.6 22.2c.6.1.8-.2.8-.5v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.4-5.5-6A4.7 4.7 0 0 1 5.5 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a11.6 11.6 0 0 1 6.2 0c2.4-1.6 3.4-1.3 3.4-1.3.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.2c0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.2c0 .3.2.6.8.5A11.4 11.4 0 0 0 12 .8Z"/></symbol>
+      <symbol id="monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+      <symbol id="cursor" viewBox="0 0 24 24"><path d="m5 3 14 10-7 1-3 7-4-18Z"/><path d="m15 16 4 4"/></symbol>
+      <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C8 2 2 8 5 15s15 8 15-12Z"/><path d="M4 21 15 10"/></symbol>
+      <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
+      <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.9 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.2-2.5.8-3.2.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2 2.6 2 1-.1 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.1 1.1-2.2 1.2-2.3-.1 0-2.3-.9-2.3-3.6ZM14.8 6.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3Z"/></symbol>
+    </svg>
+
+    <header class="site-header wrap">
+      <a class="brand" href="#" aria-label="DockStop home"><img src="/assets/icon.svg" width="38" height="38" alt="">DockStop</a>
+      <nav aria-label="Main navigation">
+        <a class="nav-detail" href="#how-it-works">The little details</a>
+        <a class="nav-github" href="https://github.com/BandWithUs/dockstop" aria-label="DockStop on GitHub"><svg><use href="#github"/></svg></a>
+        <a class="nav-cta" href="#get-dockstop">Get DockStop <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="eyebrow"><span class="status-dot"></span> A LITTLE UTILITY. A CALMER DESKTOP.</div>
+        <h1 id="hero-title">Give your Dock<br><span>a home.</span></h1>
+        <p class="hero-description">Your setup, just as you like it. A tiny Mac utility designed to keep<br class="desktop-break"> your Dock on one display — and out of your way.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#get-dockstop">Find your way to DockStop <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="text-link" href="https://github.com/BandWithUs/dockstop">Explore the source <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <p class="hero-note">Made for macOS <span>·</span> Open source <span>·</span> No subscriptions</p>
+
+        <figure class="workspace" aria-labelledby="workspace-caption">
+          <div class="workspace-topline"><span><span class="tiny-dot"></span> A place for everything.</span><span class="visual-label">YOUR DESKTOP, A LITTLE MORE ZEN</span></div>
+          <div class="workspace-scene" role="img" aria-label="Illustration of an external display and a laptop with a shared pastel landscape wallpaper. The Dock is on the external display." id="workspace-scene">
+            <div class="monitor-device">
+              <div class="monitor-frame">
+                <div class="device-screen monitor-screen">
+                  <div class="menubar"><span class="menubar-mark">◆</span><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span class="menubar-right">Fri 9:41</span></div>
+                  <div class="desktop-folder"><span></span><small>A little focus</small></div>
+                  <div class="mini-dock external-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="dock-divider"></i><i></i></div>
+                </div>
+              </div>
+              <div class="monitor-chin"></div><div class="monitor-stand"></div><div class="monitor-foot"></div>
+            </div>
+            <div class="laptop-device">
+              <div class="laptop-frame">
+                <div class="device-screen laptop-screen"><div class="laptop-notch"></div><div class="menubar"><span class="menubar-mark">◆</span><b>Finder</b><span class="menubar-right">Fri 9:41</span></div><div class="mini-dock laptop-dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="dock-divider"></i><i></i></div></div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+            <div class="dock-callout"><span class="callout-check">✓</span><span>A Dock that knows its place.</span></div>
+            <div class="free-cursor" aria-hidden="true"><svg><use href="#cursor"/></svg><span>You, anywhere.</span></div>
+          </div>
+          <figcaption id="workspace-caption"><span>An idea in action. Give the Dock a home:</span><div class="display-picker" role="group" aria-label="Choose a display in the illustration"><button type="button" data-display="external" aria-pressed="true"><svg aria-hidden="true"><use href="#monitor"/></svg>Studio Display</button><button type="button" data-display="laptop" aria-pressed="false"><svg aria-hidden="true"><use href="#monitor"/></svg>MacBook</button></div><span class="sr-only" id="display-status" role="status">Illustration: Dock on Studio Display.</span></figcaption>
+        </figure>
+        <div class="under-visual"><span>Two screens. One happy Dock.</span><span>Illustrative preview, not a live app capture.</span></div>
+      </section>
+
+      <section class="details wrap" id="how-it-works" aria-labelledby="details-title">
+        <div class="section-heading"><div><span class="eyebrow">LESS FRICTION. MORE FLOW.</span><h2 id="details-title">Your workspace.<br>Not a moving target.</h2></div><p>You’ve put everything where it belongs.<br>We think your Dock should get the memo.</p></div>
+        <div class="features">
+          <article><div class="feature-icon"><svg aria-hidden="true"><use href="#monitor"/></svg></div><h3>One Dock. Your choice.</h3><p>Pick the display you want to call home. DockStop is built to filter the bottom-edge hover that makes your Dock wander.</p><span class="feature-note">FOR MULTI-DISPLAY SETUPS</span></article>
+          <article><div class="feature-icon"><svg aria-hidden="true"><use href="#cursor"/></svg></div><h3>A free-range cursor.</h3><p>Move between screens like you always do. No invisible walls, no cursor snapping, no getting in the way.</p><span class="feature-note">YOUR POINTER STAYS YOURS</span></article>
+          <article><div class="feature-icon"><svg aria-hidden="true"><use href="#leaf"/></svg></div><h3>Small. Quiet. Yours.</h3><p>A native menu bar utility, not another workspace to manage. No accounts, subscriptions, or analytics. Just a little less fuss.</p><span class="feature-note">OPEN SOURCE BY DESIGN</span></article>
+        </div>
+      </section>
+
+      <section class="get-section" id="get-dockstop" aria-labelledby="get-title">
+        <div class="wrap">
+          <div class="get-heading"><img src="/assets/icon.svg" width="60" height="60" alt=""><span class="eyebrow">A SMALL CHANGE TO YOUR EVERYDAY.</span><h2 id="get-title">Make yourself at home.</h2><p>Start with the source. More ways to install are on the way.</p></div>
+          <div class="install-options">
+            <article class="install-card source-card"><svg class="install-icon" aria-hidden="true"><use href="#github"/></svg><span class="availability source-availability">SOURCE AVAILABLE</span><h3>For the curious.</h3><p>See how it works, build it yourself,<br>or help make it a little better.</p><a class="button button-dark" href="https://github.com/BandWithUs/dockstop">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="install-footnote">Free source build · macOS required</span></article>
+            <article class="install-card"><svg class="install-icon" aria-hidden="true"><use href="#terminal"/></svg><span class="availability">COMING SOON</span><h3>For the terminal crowd.</h3><p>Homebrew installation is planned.<br>The cask isn’t published yet.</p><div class="unavailable-option"><span class="terminal-prompt" aria-hidden="true">&gt;_</span> Homebrew <span class="small-status">In the works</span></div><span class="install-footnote">We’ll add the command when it’s ready.</span></article>
+            <article class="install-card"><svg class="install-icon" aria-hidden="true"><use href="#apple"/></svg><span class="availability">COMING SOON</span><h3>For the one-click people.</h3><p>A Mac App Store edition is being explored.<br>Not available on the store yet.</p><div class="unavailable-option"><svg aria-hidden="true"><use href="#apple"/></svg> Mac App Store <span class="small-status">Planned</span></div><span class="install-footnote">Subject to sandbox feasibility and review.</span></article>
+          </div>
+          <div class="development-note"><span class="status-dot"></span><p><strong>A work in progress, in the open.</strong> DockStop is in development. Real multi-display validation is still pending; source builds are experimental. Designed for a bottom-positioned Dock and separate Spaces. Accessibility permission is required.</p></div>
+        </div>
+      </section>
+
+      <section class="faq wrap" aria-labelledby="faq-title"><div><span class="eyebrow">THE SHORT VERSION.</span><h2 id="faq-title">A few little details.</h2></div><div class="faq-list">
+        <details><summary>Does it trap my cursor on one screen?<span aria-hidden="true">+</span></summary><p>No. DockStop targets only mouse-move events delivered to the Dock near the bottom edge of other displays. It doesn’t move your pointer, block clicks, or create a cursor barrier.</p></details>
+        <details><summary>What does it need to run?<span aria-hidden="true">+</span></summary><p>A Mac with multiple extended displays, a bottom-positioned Dock, and “Displays have separate Spaces” enabled. The experimental source build requires macOS Accessibility permission. Hardware and OS compatibility are still being validated.</p></details>
+        <details><summary>Can I move the Dock when I want to?<span aria-hidden="true">+</span></summary><p>Yes. Hold Option to temporarily bypass filtering, or pause DockStop from its menu. DockStop doesn’t force the Dock to move when it starts; place it on your preferred display first.</p></details>
+        <details><summary>Will there be a subscription?<span aria-hidden="true">+</span></summary><p>No subscriptions. The plan is a free source build and Homebrew cask, with a paid-upfront Mac App Store edition if feasible. Same core functionality, no feature paywalls. App Store availability and pricing are not finalized.</p></details>
+      </div></section>
+    </main>
+
+    <footer class="site-footer wrap"><a class="brand" href="#" aria-label="DockStop home"><img src="/assets/icon.svg" width="30" height="30" alt="">DockStop</a><p>A little less moving. A little more focus.</p><a class="text-link" href="https://github.com/BandWithUs/dockstop">Made in the open <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+  </body>
+</html>
