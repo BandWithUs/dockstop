@@ -1,6 +1,6 @@
 cask "dockstop" do
-  version "0.2.0"
-  sha256 "3ffda6d192b593d64e6b0f18f60aef768cbca190ba6e21657143cc3fbd28aeb2"
+  version "0.2.1"
+  sha256 "811c9df64a8f46ddb7316a52aca699477159032c112847ceb29a6780ef72df99"
 
   url "https://github.com/BandWithUs/dockstop/releases/download/v#{version}/DockStop-#{version}-arm64.zip"
   name "DockStop"
