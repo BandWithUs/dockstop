@@ -10,7 +10,7 @@
 ## Documentation
 
 - [DockStop homepage](https://dockstop.app/): Product overview, requirements, and current availability.
-- [DockStop Support](https://dockstop.app/support/): Setup checks, permission troubleshooting, and bug reporting.
+- [DockStop Support](https://dockstop.app/support/): Email support at support@dockstop.app, setup checks, permission troubleshooting, and bug reporting.
 - [DockStop Privacy Policy](https://dockstop.app/privacy/): Local processing, Accessibility access, and information shared when seeking support.
 - [How to pin the Mac Dock to one screen](https://dockstop.app/guides/pin-mac-dock-to-one-screen/): macOS settings and Terminal workarounds, with steps and tradeoffs.
 - [How to stop the Mac Dock from moving](https://dockstop.app/guides/stop-mac-dock-from-moving/): Why the Dock jumps between monitors and which fixes preserve your setup.

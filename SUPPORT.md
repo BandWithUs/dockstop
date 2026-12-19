@@ -1,13 +1,15 @@
 # DockStop support
 
+For help with DockStop, email [support@dockstop.app](mailto:support@dockstop.app).
+
 Start with [setup and diagnostics](README.md#setup-and-diagnostics) and
 the [compatibility matrix](docs/COMPATIBILITY-MATRIX.md). Make sure the Dock is
 positioned at the bottom, separate Spaces are enabled, and only the test copy
 of DockStop is running. If permissions do not work, compare the approved
 copy's path with Settings & Diagnostics; do not reset TCC or disable security.
 
-For reproducible bugs, use the **Bug report** template under Issues in
-this repository. Include the macOS version/build, Mac architecture, app
+If you have repository access, use the **Bug report** template under Issues
+for reproducible bugs. Include the macOS version/build, Mac architecture, app
 version/build and edition, display layout/scaling, Dock preferences,
 attachment status, and whether the behavior changes when paused and resumed
 with the menu closed. See the
