@@ -120,15 +120,13 @@ final class SettingsWindow: NSWindow {
     private func refreshLogin() {
         let status = SMAppService.mainApp.status
         loginCheckbox.state = status == .enabled || status == .requiresApproval ? .on : .off
-        loginCheckbox.isEnabled = status != .notFound
         if let loginError {
             loginStatus.stringValue = loginError
         } else {
             switch status {
             case .enabled: loginStatus.stringValue = "Enabled."
             case .requiresApproval: loginStatus.stringValue = "Approve DockStop in Login Items to finish enabling it."
-            case .notRegistered: loginStatus.stringValue = "Off by default. Enable only if you want DockStop to start at login."
-            case .notFound: loginStatus.stringValue = "Unavailable for this copy. Try installing DockStop in Applications."
+            case .notRegistered, .notFound: loginStatus.stringValue = "Off by default. Enable only if you want DockStop to start at login."
             @unknown default: loginStatus.stringValue = "Login item status unavailable."
             }
         }
