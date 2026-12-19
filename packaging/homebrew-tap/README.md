@@ -8,16 +8,14 @@ Prepare and verify the final ZIP using the [community release checklist](../../d
 do not point a cask at a local, unsigned, or draft-only download.
 
 After release approval, a maintainer can copy `Casks/dockstop.rb` into the
-`Casks/` directory of `REPLACE_WITH_TAP_OWNER/homebrew-dockstop`. Replace
-`REPLACE_WITH_VERSION` with the release version without the leading `v`,
-and replace `REPLACE_WITH_OWNER` and `REPLACE_WITH_RELEASE_REPO` with the
-actual release repository coordinates. Verify the resulting asset URL
-is the downloadable ZIP from that release. Replace `REPLACE_WITH_SHA256`
-with the verified SHA-256 of that exact ZIP; check `SHA256SUMS` from the
+`Casks/` directory of `REPLACE_WITH_TAP_OWNER/homebrew-dockstop`. Before
+pushing the cask, verify its pinned URL serves the public release ZIP and
+that the pinned SHA-256 matches that exact ZIP. Check `SHA256SUMS` from the
 release and independently hash the downloaded artifact with `shasum -a 256`.
-Never use an unchecked or dummy digest.
+When updating the cask, set the version without the leading `v` and use the
+verified digest of the new ZIP. Never use an unchecked or dummy digest.
 
-After filling the placeholders, run `brew style Casks/dockstop.rb` from the
+After verifying the URL and checksum, run `brew style Casks/dockstop.rb` from the
 tap and verify install, upgrade, and uninstall on a dedicated Mac:
 
 ```sh
