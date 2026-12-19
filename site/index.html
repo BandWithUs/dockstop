@@ -108,7 +108,7 @@
                 "name": "Will there be a subscription?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No subscriptions. The plan is a free source build and Homebrew cask, with a paid-upfront Mac App Store edition if feasible. Same core functionality, no feature paywalls. App Store availability and pricing are not finalized."
+                  "text": "No subscriptions. The source build and Homebrew cask are free, with a paid-upfront Mac App Store edition planned if feasible. Same core functionality, no feature paywalls. App Store availability and pricing are not finalized."
                 }
               }
             ]
@@ -189,10 +189,16 @@
 
       <section class="get-section" id="get-dockstop" aria-labelledby="get-title">
         <div class="wrap">
-          <div class="get-heading"><img src="/assets/icon.svg" width="60" height="60" alt=""><span class="eyebrow">A SMALL CHANGE TO YOUR EVERYDAY.</span><h2 id="get-title">Make yourself at home.</h2><p>Start with the source. More ways to install are on the way.</p></div>
+          <div class="get-heading"><img src="/assets/icon.svg" width="60" height="60" alt=""><span class="eyebrow">A SMALL CHANGE TO YOUR EVERYDAY.</span><h2 id="get-title">Make yourself at home.</h2><p>Install with Homebrew or build from source.</p></div>
           <div class="install-options">
             <article class="install-card source-card"><svg class="install-icon" aria-hidden="true"><use href="#github"/></svg><span class="availability source-availability">SOURCE AVAILABLE</span><h3>For the curious.</h3><p>See how it works or build it yourself if you have access to the private repository.</p><a class="button button-dark" href="https://github.com/BandWithUs/dockstop">View on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a><span class="install-footnote">Experimental source build · macOS required</span></article>
-            <article class="install-card"><svg class="install-icon" aria-hidden="true"><use href="#terminal"/></svg><span class="availability">COMING SOON</span><h3>For the terminal crowd.</h3><p>Homebrew installation is planned.<br>The cask isn’t published yet.</p><div class="unavailable-option"><span class="terminal-prompt" aria-hidden="true">&gt;_</span> Homebrew <span class="small-status">In the works</span></div><span class="install-footnote">We’ll add the command when it’s ready.</span></article>
+            <article class="install-card source-card">
+              <svg class="install-icon" aria-hidden="true"><use href="#terminal"/></svg><span class="availability source-availability">AVAILABLE</span>
+              <h3>For the terminal crowd.</h3>
+              <p>Install with Homebrew on an Apple silicon Mac. Paste this command into Terminal:</p>
+              <code class="install-command">brew tap bandwithus/dockstop &amp;&amp; brew trust --cask bandwithus/dockstop/dockstop &amp;&amp; brew install --cask dockstop</code>
+              <a class="install-footnote text-link" href="https://github.com/BandWithUs/homebrew-dockstop">View the Homebrew tap <span aria-hidden="true">↗</span></a>
+            </article>
             <article class="install-card"><svg class="install-icon" aria-hidden="true"><use href="#apple"/></svg><span class="availability">COMING SOON</span><h3>For the one-click people.</h3><p>A Mac App Store edition is being explored.<br>Not available on the store yet.</p><div class="unavailable-option"><svg aria-hidden="true"><use href="#apple"/></svg> Mac App Store <span class="small-status">Planned</span></div><span class="install-footnote">Subject to sandbox feasibility and review.</span></article>
           </div>
           <div class="development-note"><span class="status-dot"></span><p><strong>A work in progress.</strong> DockStop is in development. Real multi-display validation is still pending; source builds are experimental. Designed for a bottom-positioned Dock and separate Spaces. Accessibility permission is required.</p></div>
@@ -206,7 +212,7 @@
         <details><summary>Does it trap my cursor on one screen?<span aria-hidden="true">+</span></summary><p>No. DockStop targets only mouse-move events delivered to the Dock near the bottom edge of other displays. It doesn’t move your pointer, block clicks, or create a cursor barrier.</p></details>
         <details><summary>What does it need to run?<span aria-hidden="true">+</span></summary><p>A Mac with multiple extended displays, a bottom-positioned Dock, and “Displays have separate Spaces” enabled. The experimental source build requires macOS Accessibility permission. Hardware and OS compatibility are still being validated.</p></details>
         <details><summary>Can I move the Dock when I want to?<span aria-hidden="true">+</span></summary><p>Yes. Hold Option to temporarily bypass filtering, or pause DockStop from its menu. DockStop doesn’t force the Dock to move when it starts; place it on your preferred display first.</p></details>
-        <details><summary>Will there be a subscription?<span aria-hidden="true">+</span></summary><p>No subscriptions. The plan is a free source build and Homebrew cask, with a paid-upfront Mac App Store edition if feasible. Same core functionality, no feature paywalls. App Store availability and pricing are not finalized.</p></details>
+        <details><summary>Will there be a subscription?<span aria-hidden="true">+</span></summary><p>No subscriptions. The source build and Homebrew cask are free, with a paid-upfront Mac App Store edition planned if feasible. Same core functionality, no feature paywalls. App Store availability and pricing are not finalized.</p></details>
       </div></section>
     </main>
 

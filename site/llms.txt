@@ -5,7 +5,7 @@
 - With “Displays have separate Spaces” enabled, pushing the pointer against another screen’s bottom edge can move the Dock there. macOS has no per-display lock for the bottom Dock in this configuration.
 - DockStop targets only mouse-move events delivered to the Dock process near the bottom edge of other displays. Hold Option to temporarily bypass it, or pause it from the menu bar.
 - Designed for multiple extended displays, a bottom-positioned Dock, and Separate Spaces enabled. macOS Accessibility permission is required. Physical multi-display validation is pending.
-- The GitHub repository is private; authorized visitors can access the experimental source. Homebrew and Mac App Store distribution are coming soon, not currently available.
+- The GitHub repository is private; authorized visitors can access the experimental source. DockStop is available for Apple silicon Macs via [Homebrew](https://github.com/BandWithUs/homebrew-dockstop). The Mac App Store edition is coming soon.
 
 ## Documentation
 

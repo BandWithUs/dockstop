@@ -46,12 +46,12 @@ With Separate Spaces on, macOS makes the Dock available on each extended display
 
 **Does turning off auto-hide stop the Dock from moving?** No. Auto-hide controls ordinary Dock visibility, not whether the Dock can switch displays.
 
-**Is there a subscription?** No subscription is planned. The Homebrew cask and Mac App Store edition are not yet available; store availability and pricing are not finalized.
+**Is there a subscription?** No subscription is planned. The Homebrew cask is free; Mac App Store availability and pricing are not finalized.
 
 ## Availability and development status
 
 - **GitHub:** The repository is private. Experimental source builds are available to authorized visitors only. No public download is implied.
-- **Homebrew:** Coming soon; no cask is published.
+- **Homebrew:** The free cask is available for Apple silicon Macs via the [public tap](https://github.com/BandWithUs/homebrew-dockstop). See the [install command](https://dockstop.app/#get-dockstop).
 - **Mac App Store:** Coming soon; no listing or price has been confirmed.
 - **Validation:** Physical multi-display validation and hardware or OS compatibility verification are still pending.
 

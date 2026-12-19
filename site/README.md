@@ -24,9 +24,8 @@ this PR does not connect a project, publish, or modify DNS.
 - GitHub links point to `https://github.com/BandWithUs/dockstop`. The repository
   is currently private; visitors need repository access until a maintainer
   explicitly authorizes making it public. No public availability was created.
-- Homebrew is **Coming soon**. The release branch contains only a tap scaffold,
-  not a published package. Do not show a copyable install command until the
-  tap owner, release artifact, checksum, and installation have been verified.
+- Homebrew is **Available** for Apple silicon Macs. The install card shows the
+  verified install command and links to the [public tap](https://github.com/BandWithUs/homebrew-dockstop).
 - Mac App Store is **Coming soon**, with no fabricated store URL or price.
   Replace the status only after sandbox feasibility and an actual listing.
 - The monitor selector is an illustration, labeled as such, not a native app
