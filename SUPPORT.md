@@ -1,6 +1,6 @@
 # DockStop support
 
-For help with DockStop, email [support@jumpten.com](mailto:support@jumpten.com).
+For help with DockStop, email [support@dockstop.app](mailto:support@dockstop.app).
 
 Start with [setup and diagnostics](README.md#setup-and-diagnostics) and
 the [compatibility matrix](docs/COMPATIBILITY-MATRIX.md). Make sure the Dock is
