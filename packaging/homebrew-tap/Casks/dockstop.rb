@@ -1,9 +1,8 @@
 cask "dockstop" do
-  # Replace every REPLACE_WITH_* value after maintainer approval.
-  version "REPLACE_WITH_VERSION"
-  sha256 "REPLACE_WITH_SHA256"
+  version "0.2.0"
+  sha256 "3ffda6d192b593d64e6b0f18f60aef768cbca190ba6e21657143cc3fbd28aeb2"
 
-  url "https://github.com/REPLACE_WITH_OWNER/REPLACE_WITH_RELEASE_REPO/releases/download/v#{version}/DockStop-#{version}-arm64.zip"
+  url "https://github.com/BandWithUs/dockstop/releases/download/v#{version}/DockStop-#{version}-arm64.zip"
   name "DockStop"
   desc "Keep the bottom Dock on a chosen display"
   homepage "https://dockstop.app/"
