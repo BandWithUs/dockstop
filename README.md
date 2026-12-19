@@ -40,6 +40,6 @@ Both editions use `/Applications/DockStop.app`; remove the existing edition
 from that location before [switching distribution channels](docs/BUILDING.md#edition-switching-and-instance-locks).
 
 See [support](SUPPORT.md), [privacy](PRIVACY.md), [contributing](CONTRIBUTING.md),
-and the [changelog](CHANGELOG.md). The [MIT license text](LICENSE) is provisional
-pending maintainer confirmation. See also the [project status](docs/STATUS.md)
+and the [changelog](CHANGELOG.md). DockStop is licensed under the
+[MIT License](LICENSE). See also the [project status](docs/STATUS.md)
 and [backlog](docs/BACKLOG.md).
